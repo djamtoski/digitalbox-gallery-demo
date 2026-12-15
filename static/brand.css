@@ -1,0 +1,32 @@
+:root {
+  --ink: #fff; --page: #0d0d0d; --soft: #b9b5ad; --line: #ffffff2b; --field: #1d1d1d;
+  --yellow: #efc900; --on-yellow: #131000; --focus: var(--yellow);
+  --display: "Cormorant Garamond", Georgia, serif; --text: Manrope, Arial, sans-serif;
+}
+[data-theme=stone] { --ink: #1c1a17; --page: #e8e1d6; --soft: #5f584e; --line: #1c1a1733; --field: #f3eee6; --focus: #1c1a17; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.55 var(--text); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: 6px; background: none; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn.primary { background: var(--yellow); color: var(--on-yellow); }
+.btn.primary:hover { background: #ffdc24; }
+.btn.ghost { border-color: #fff9; color: #fff; }
+.btn.ghost:hover { background: #fff; color: #000; }
+.btn.quiet { border-color: var(--line); }
+.btn.quiet:hover { border-color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: inherit; }
+.icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.error { color: #ffb4a3; min-height: 1.6em; font-size: 15px; }
+.sheet { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 30px; border: 0; border-radius: 10px; background: var(--page); color: var(--ink); outline: 1px solid var(--line); }
+.sheet::backdrop { background: #000b; }
+.sheet h2 { font-size: 40px; line-height: 1.1; }
+.sheet h2 + p { color: var(--soft); margin: 8px 0 20px; }
+#toast { position: fixed; z-index: 60; left: 50%; bottom: 24px; transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 6px; background: #fff; color: #111; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }

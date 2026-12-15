@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Client galleries | Digital Box</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/studio.css">
+</head>
+<body>
+<header><img src="https://digitalbox.mk/__l5e/assets-v1/0490c7e7-5a63-4c57-a696-cf21f2bdc573/digital-box-monogram.png" alt="Digital Box"><h1>Client galleries</h1></header>
+<form id="login" hidden>
+  <label>Studio password<input type="password" id="password" autocomplete="current-password" required></label>
+  <button class="btn primary">Sign in</button>
+  <p class="error" role="alert"></p>
+</form>
+<main id="app" hidden>
+  <p id="demo-note" hidden>This is a demo with sample photos. Galleries you make here are saved only in this browser, so their links will not open on another phone or computer.</p>
+  <form id="edit">
+    <h2 id="form-title">New gallery</h2>
+    <label id="folder-row">Google Drive folder<select id="folderId" required></select></label>
+    <label>Names on the cover<input id="title" maxlength="80" required autocomplete="off" placeholder="Ana &amp; Marko"></label>
+    <div class="pair">
+      <label>Date<input type="date" id="date"></label>
+      <label>Place<input id="place" maxlength="80" autocomplete="off" placeholder="Ohrid"></label>
+    </div>
+    <div class="pair">
+      <label>Background<select id="theme"><option value="black">Black</option><option value="stone">Stone</option></select></label>
+      <label>First language<select id="lang"><option value="mk">Macedonian</option><option value="en">English</option><option value="de">German</option></select></label>
+    </div>
+    <fieldset><legend>Cover photo</legend><div id="strip"></div></fieldset>
+    <label>Cover position on phones, left to right<input type="range" id="focus" min="0" max="100" value="50"></label>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button class="btn primary" id="save">Create gallery</button><button type="button" class="btn quiet" id="cancel" hidden>Cancel</button></div>
+  </form>
+  <aside>
+    <div class="phone"><img id="pv-img" alt=""><div><strong id="pv-title"></strong><span id="pv-when"></span></div></div>
+    <p>The cover on a phone</p>
+  </aside>
+  <section><h2>Your galleries</h2><div id="list"></div></section>
+</main>
+<dialog id="ready" class="sheet" aria-labelledby="ready-title">
+  <h2 id="ready-title">Ready to send</h2>
+  <p>Copy this message now. The PIN is shown only once, but you can make a new one at any time.</p>
+  <textarea id="message" rows="9" readonly aria-label="Message for the client"></textarea>
+  <form method="dialog" class="actions"><button type="button" class="btn primary" id="copy">Copy message</button><button class="btn quiet">Done</button></form>
+</dialog>
+<p id="toast" role="status"></p>
+<script src="static/demo-data.js"></script>
+<script src="static/demo.js"></script>
+<script type="module" src="static/studio.js"></script>
+</body>
+</html>
