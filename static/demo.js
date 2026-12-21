@@ -2,6 +2,7 @@
 // Nothing is sent anywhere and the PIN protects nothing. The real app checks it on a server.
 {
   const { base, sections, gallery } = globalThis.demoData
+  const { addReply, coupleView, demoInvite, editInvite, guestView, newKey, removeReply } = globalThis.demoInvites
   const KEY = 'dbx-demo'
   const items = new Map(sections.flatMap(s => s.items.map(i => [i.id, { ...i, section: s.name }])))
   const publicSections = sections.map(s => ({ name: s.name, items: s.items.map(({ grid, full, ...i }) => i) }))
@@ -9,6 +10,25 @@
   let memory = [{ ...gallery, pin: '120926', picks: [] }]
   try { memory = JSON.parse(localStorage.getItem(KEY)) ?? memory } catch {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(memory)) } catch {} }
+  let invites = [structuredClone(demoInvite)]
+  try { invites = JSON.parse(localStorage.getItem(`${KEY}-invites`)) ?? invites } catch {}
+  const saveInvites = () => { try { localStorage.setItem(`${KEY}-invites`, JSON.stringify(invites)) } catch {} }
+  const inviteLinks = i => ({ slug: i.slug, names: i.names, date: i.date, lang: i.lang, coming: coupleView(i).coming, replies: i.replies.length, coupleLink: `couple.html?i=${i.slug}#${i.key}` })
+  const asDataUrl = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob) })
+  async function respondInvite(slug, action, init, data) {
+    const inv = invites.find(i => i.slug === slug)
+    if (!inv) return reply({ error: 'missing' }, 404)
+    try {
+      if (!action) return reply(guestView(inv))
+      if (action === 'reply') { const { id } = addReply(inv, data); saveInvites(); return reply({ id }) }
+      if (init.headers?.['x-couple-key'] !== inv.key) return reply({ error: 'key' }, 401)
+      if (action === 'couple/remove') removeReply(inv, data.id)
+      else if (action === 'couple/photo') inv.photo = await asDataUrl(init.body)
+      else if (data) editInvite(inv, data)
+      saveInvites()
+      return reply(coupleView(inv))
+    } catch (err) { return reply({ error: err.message }, err.status ?? 500) }
+  }
   const opened = new Set()
   try { for (const s of JSON.parse(sessionStorage.getItem(KEY)) ?? []) opened.add(s) } catch {}
   const markOpen = slug => { opened.add(slug); try { sessionStorage.setItem(KEY, JSON.stringify([...opened])) } catch {} }
@@ -20,8 +40,15 @@
   const apply = (g, d) => Object.assign(g, { title: d.title.trim().slice(0, 80), date: d.date, place: d.place, theme: d.theme, lang: d.lang, focus: Number(d.focus), coverId: d.coverId })
 
   async function respond(url, init = {}) {
-    const path = url.replace(/^\/api\//, ''), data = init.body ? JSON.parse(init.body) : null
+    const path = url.replace(/^\/api\//, ''), data = typeof init.body === 'string' ? JSON.parse(init.body) : null
     let m
+    if ((m = path.match(/^i\/([\w-]+)(?:\/(.+))?$/))) return respondInvite(m[1], m[2], init, data)
+    if (path === 'studio/invites') {
+      if (!data) return reply({ invites: invites.map(inviteLinks) })
+      const inv = editInvite({ slug: `invite-${newKey().slice(0, 6)}`, key: newKey(), photo: '', replies: [] }, data)
+      invites.unshift(inv); saveInvites()
+      return reply({ invite: inviteLinks(inv) }, 201)
+    }
     if ((m = path.match(/^g\/([\w-]*)(?:\/(\w+))?$/))) {
       const g = find(m[1])
       if (!g) return reply({ error: 'Not found' }, 404)
@@ -49,7 +76,9 @@
 
   const slug = () => new URLSearchParams(location.search).get('g') ?? gallery.slug
   const media = (kind, id) => base + (kind === 'thumb' ? items.get(id).grid : items.get(id).full)
-  globalThis.demoApp = { fetch: respond, slug, media, link: s => new URL(`./?g=${s}`, location.href).href }
+  const invite = () => new URLSearchParams(location.search).get('i') ?? demoInvite.slug
+  const invitePhoto = s => { const p = invites.find(i => i.slug === s).photo; return p === 'sample' ? 'static/invite-sample.jpg' : p }
+  globalThis.demoApp = { fetch: respond, slug, media, invite, invitePhoto, link: s => new URL(`./?g=${s}`, location.href).href, inviteLink: s => new URL(`invite.html?i=${s}`, location.href).href }
 
   // A minimal ZIP writer. Photos are already compressed, so they are stored as they are.
   const table = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n })

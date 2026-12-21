@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Box</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/invite.css">
+<link rel="stylesheet" href="static/demo.css">
+</head>
+<body class="closed" data-theme="stone">
+<div class="box" aria-hidden="true">
+  <div class="lid left"><img src="https://digitalbox.mk/__l5e/assets-v1/0490c7e7-5a63-4c57-a696-cf21f2bdc573/digital-box-monogram.png" alt=""></div>
+  <div class="lid right"><img src="https://digitalbox.mk/__l5e/assets-v1/0490c7e7-5a63-4c57-a696-cf21f2bdc573/digital-box-monogram.png" alt=""></div>
+</div>
+<p id="missing" hidden></p>
+<main id="invite" hidden>
+  <header class="cover">
+    <img id="photo" alt="" hidden>
+    <select id="lang" aria-label="Language"><option value="mk">МК</option><option value="en">EN</option><option value="de">DE</option></select>
+    <div class="cover-text">
+      <h1 id="names"></h1>
+      <p id="when"></p>
+      <button class="btn primary" id="to-reply" data-t="reply"></button>
+    </div>
+  </header>
+  <p id="message"></p>
+  <section id="day" aria-labelledby="day-title">
+    <h2 id="day-title" class="sr" data-t="day"></h2>
+    <ol id="events"></ol>
+  </section>
+  <section id="reply">
+    <h2 data-t="question"></h2>
+    <p id="reply-by"></p>
+    <form id="form">
+      <fieldset class="choice">
+        <legend class="sr" data-t="question"></legend>
+        <label><input type="radio" name="coming" value="yes" required><span data-t="yes"></span></label>
+        <label><input type="radio" name="coming" value="no"><span data-t="no"></span></label>
+      </fieldset>
+      <label><span data-t="name"></span><input id="name" maxlength="80" minlength="2" autocomplete="name" required></label>
+      <div id="guests-row" hidden><span id="guests-label" data-t="guests"></span>
+        <div class="stepper"><button type="button" id="less">−</button><output id="guests" aria-labelledby="guests-label">1</output><button type="button" id="more">+</button></div>
+      </div>
+      <label><span data-t="note"></span><textarea id="note" rows="2" maxlength="300"></textarea></label>
+      <label class="sr" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+      <p id="error" role="alert"></p>
+      <button class="btn primary" id="send" data-t="send"></button>
+    </form>
+    <div id="done" hidden tabindex="-1">
+      <p id="done-text"></p>
+      <div class="actions"><button class="btn quiet" id="calendar" data-t="calendar"></button><button class="btn quiet" id="change" data-t="change"></button></div>
+    </div>
+  </section>
+  <footer>
+    <a href="https://digitalbox.mk/"><img src="https://digitalbox.mk/__l5e/assets-v1/0490c7e7-5a63-4c57-a696-cf21f2bdc573/digital-box-monogram.png" alt="Digital Box"></a>
+    <p><span data-t="getting"></span><br><a href="https://digitalbox.mk/booking" data-t="check"></a></p>
+    <p class="demo-foot">Demo with made-up names. Replies stay in this browser. <a href="couple.html#demo">See the couple’s page</a></p>
+  </footer>
+</main>
+<script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
+<script src="static/demo.js"></script>
+<script type="module" src="static/invite.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+const words = {
+  en: {
+    reply: 'Reply', day: 'The day', directions: 'Directions', question: 'Will you be there?', by: d => `Please reply by ${d}.`, yes: 'We’ll be there', no: 'We can’t make it',
+    name: 'Your name', guests: 'How many of you are coming?', note: 'Anything they should know? Allergies, a child’s chair…', send: 'Send reply', fewer: 'One fewer', more: 'One more',
+    thanksYes: n => `Thank you, ${n}. See you there!`, thanksNo: n => `Thank you for letting them know, ${n}.`, calendar: 'Add to calendar', change: 'Change reply',
+    closed: 'Replies are closed. Please contact the couple directly.', busy: 'A lot of replies are arriving right now. Try again in 10 minutes.', full: 'Replies are full. Please contact the couple directly.',
+    needName: 'Write your name so they know who is replying.', fail: 'Your reply was not sent. Check your connection and try again.',
+    missing: 'This invitation does not exist. Check the link you received.', getting: 'Getting married too?', check: 'Check your date with Digital Box',
+  },
+  mk: {
+    reply: 'Одговорете', day: 'Денот', directions: 'Насоки', question: 'Ќе дојдете ли?', by: d => `Ве молиме одговорете до ${d}.`, yes: 'Ќе дојдеме', no: 'Не можеме да дојдеме',
+    name: 'Вашето име', guests: 'Колкумина доаѓате?', note: 'Нешто што треба да знаат? Алергии, детско столче…', send: 'Испрати одговор', fewer: 'Еден помалку', more: 'Еден повеќе',
+    thanksYes: n => `Ви благодариме, ${n}. Се гледаме!`, thanksNo: n => `Ви благодариме што јавивте, ${n}.`, calendar: 'Додај во календар', change: 'Промени одговор',
+    closed: 'Рокот за одговор помина. Јавете им се на младенците.', busy: 'Во моментов пристигнуваат многу одговори. Обидете се повторно за 10 минути.', full: 'Нема место за нови одговори. Јавете им се на младенците.',
+    needName: 'Напишете го вашето име за да знаат кој одговара.', fail: 'Одговорот не е испратен. Проверете ја врската и обидете се повторно.',
+    missing: 'Оваа покана не постои. Проверете го линкот што го добивте.', getting: 'И вие ќе се венчавате?', check: 'Проверете го вашиот датум кај Digital Box',
+  },
+  de: {
+    reply: 'Antworten', day: 'Der Tag', directions: 'Wegbeschreibung', question: 'Sind Sie dabei?', by: d => `Bitte antworten Sie bis zum ${d}.`, yes: 'Wir sind dabei', no: 'Wir können nicht kommen',
+    name: 'Ihr Name', guests: 'Wie viele kommen?', note: 'Etwas, das wichtig ist? Allergien, ein Kinderstuhl…', send: 'Antwort senden', fewer: 'Einer weniger', more: 'Einer mehr',
+    thanksYes: n => `Danke, ${n}. Bis bald!`, thanksNo: n => `Danke für die Nachricht, ${n}.`, calendar: 'In den Kalender', change: 'Antwort ändern',
+    closed: 'Die Frist ist vorbei. Bitte melden Sie sich direkt beim Paar.', busy: 'Gerade kommen viele Antworten an. Versuchen Sie es in 10 Minuten noch einmal.', full: 'Keine weiteren Antworten möglich. Bitte melden Sie sich direkt beim Paar.',
+    needName: 'Bitte schreiben Sie Ihren Namen dazu.', fail: 'Nicht gesendet. Prüfen Sie die Verbindung und versuchen Sie es noch einmal.',
+    missing: 'Diese Einladung existiert nicht. Prüfen Sie den Link.', getting: 'Heiraten Sie auch?', check: 'Datum bei Digital Box prüfen',
+  },
+}
+const $ = id => document.getElementById(id)
+const slug = demoApp.invite()
+const api = `/api/i/${slug}`, KEY = `box-reply-${slug}`
+let inv, t = words.en, lang = 'en', guests = 1, mine = null
+try { mine = JSON.parse(localStorage.getItem(KEY)) } catch {}
+
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n }
+const mkMonths = ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември']
+function longDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number)
+  if (lang === 'mk') return `${d} ${mkMonths[m - 1]} ${y}`
+  return new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso))
+}
+
+// The sky over the lake through the day, as [hour, red, green, blue].
+const hours = [[0, 13, 16, 40], [5, 40, 42, 84], [7, 244, 205, 170], [10, 176, 212, 226], [14, 138, 190, 214], [17, 196, 214, 208], [18.5, 246, 196, 122], [20, 226, 122, 78], [21, 104, 56, 92], [22.5, 26, 26, 62], [24, 13, 16, 40]]
+function sky(time) {
+  if (!time) return [232, 225, 214]
+  const [h, m] = time.split(':').map(Number), at = h + m / 60
+  const i = Math.max(1, hours.findIndex(x => x[0] >= at)), a = hours[i - 1], b = hours[i], k = (at - a[0]) / (b[0] - a[0])
+  return [1, 2, 3].map(c => Math.round(a[c] + (b[c] - a[c]) * k))
+}
+const light = rgb => rgb.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0)
+
+function drawDay() {
+  const colours = inv.events.map(e => sky(e.time))
+  $('events').replaceChildren(...inv.events.map((e, i) => {
+    const li = el('li', {}, el('time', { textContent: e.time }), el('div', {}, el('h3', { textContent: e.title }), ...(e.place ? [
+      el('p', { textContent: e.place }),
+      el('a', { href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place)}`, target: '_blank', rel: 'noopener', textContent: t.directions }),
+    ] : [])))
+    li.style.setProperty('--sky', `rgb(${colours[i]})`)
+    li.style.setProperty('--next', `rgb(${colours[i + 1] ?? colours[i]})`)
+    li.style.setProperty('--on', light(colours[i]) > .18 ? '#000' : '#fff')
+    return li
+  }))
+  $('day').hidden = !inv.events.length
+}
+function drawReply() {
+  const done = !!mine
+  $('form').hidden = done || inv.closed; $('done').hidden = !done
+  $('reply-by').textContent = inv.closed ? (done ? '' : t.closed) : inv.replyBy && !done ? t.by(longDate(inv.replyBy)) : ''
+  $('change').hidden = inv.closed
+  $('calendar').hidden = !inv.date || !mine?.coming
+  if (done) $('done-text').textContent = (mine.coming ? t.thanksYes : t.thanksNo)(mine.name)
+}
+function drawGuests() {
+  $('guests').textContent = guests
+  $('less').disabled = guests <= 1; $('more').disabled = guests >= 10
+  $('guests-row').hidden = $('form').coming.value !== 'yes'
+}
+function setLang(next) {
+  lang = words[next] ? next : 'en'; t = words[lang]
+  document.documentElement.lang = lang; $('lang').value = lang
+  for (const n of document.querySelectorAll('[data-t]')) n.textContent = t[n.dataset.t]
+  $('less').ariaLabel = t.fewer; $('more').ariaLabel = t.more
+  $('when').textContent = [inv.date && longDate(inv.date), inv.place].filter(Boolean).join(', ')
+  drawDay(); drawReply(); drawGuests()
+}
+
+async function load() {
+  const res = await demoApp.fetch(api).catch(() => null)
+  if (!res?.ok) { $('missing').textContent = `${words.mk.missing} ${words.en.missing}`; $('missing').hidden = false; return }
+  inv = await res.json()
+  document.title = inv.names
+  $('names').textContent = inv.names
+  $('message').textContent = inv.message
+  let saved; try { saved = localStorage.getItem('box-lang') } catch {}
+  setLang(saved ?? inv.lang)
+  $('invite').hidden = false
+  if (inv.photo) {
+    const photo = $('photo')
+    photo.src = demoApp.invitePhoto(slug)
+    photo.hidden = false
+    await Promise.race([photo.decode().catch(() => { photo.hidden = true }), new Promise(r => setTimeout(r, 6000))])
+  }
+  document.body.classList.add('opened'); document.body.classList.remove('closed')
+  setTimeout(() => document.body.classList.add('done'), 1600)
+}
+
+$('to-reply').onclick = () => $('reply').scrollIntoView()
+$('lang').onchange = e => { setLang(e.target.value); try { localStorage.setItem('box-lang', lang) } catch {} }
+$('form').onchange = drawGuests
+$('less').onclick = () => { guests--; drawGuests() }
+$('more').onclick = () => { guests++; drawGuests() }
+$('form').onsubmit = async e => {
+  e.preventDefault()
+  $('error').textContent = ''; $('send').disabled = true
+  const reply = { id: $('form').dataset.id, name: $('name').value.trim(), coming: $('form').coming.value === 'yes', guests, note: $('note').value.trim() }
+  const res = await demoApp.fetch(`${api}/reply`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...reply, website: $('website').value }) }).catch(() => null)
+  const out = await res?.json().catch(() => null)
+  $('send').disabled = false
+  if (!res?.ok || !out) { $('error').textContent = (out?.error === 'name' ? t.needName : t[out?.error]) ?? t.fail; return }
+  mine = { ...reply, id: out.id }
+  try { localStorage.setItem(KEY, JSON.stringify(mine)) } catch {}
+  drawReply(); $('done').focus({ preventScroll: true }); $('reply').scrollIntoView()
+}
+$('change').onclick = () => {
+  const f = $('form')
+  f.dataset.id = mine.id; f.coming.value = mine.coming ? 'yes' : 'no'
+  $('name').value = mine.name; $('note').value = mine.note; guests = mine.guests || 1
+  mine = null; drawReply(); drawGuests(); $('name').focus()
+}
+// A calendar file with local time, so a guest abroad still sees the time in Ohrid.
+$('calendar').onclick = () => {
+  const day = inv.date.replaceAll('-', ''), first = inv.events.find(e => e.time), esc = s => s.replace(/[\\,;]/g, c => `\\${c}`)
+  const next = new Date(Date.parse(inv.date) + 864e5).toISOString().slice(0, 10).replaceAll('-', '')
+  const when = first ? [`DTSTART:${day}T${first.time.replace(':', '')}00`, `DTEND:${day}T235900`] : [`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${next}`]
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Digital Box//Invite//EN', 'BEGIN:VEVENT', `UID:${slug}@digitalbox.mk`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, ...when, `SUMMARY:${esc(inv.names)}`, `LOCATION:${esc(first?.place || inv.place)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n')
+  const a = el('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'wedding.ics' })
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
+}
+load()

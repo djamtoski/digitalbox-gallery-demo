@@ -25,7 +25,7 @@ async function start() {
   $('login').hidden = true; $('app').hidden = false; $('demo-note').hidden = !demo
   $('folderId').replaceChildren(...(folders.length ? folders.map(f => new Option(f.name, f.id)) : [new Option('No folders yet. Add one in Drive.', '')]))
   drawList()
-  await reset()
+  await Promise.all([reset(), drawInvites()])
 }
 
 async function loadCovers(selected) {
@@ -72,7 +72,28 @@ function ready(g, pin) {
     mk: `Почитувани ${g.title},\n\nВашите фотографии се подготвени. Отворете ја вашата кутија тука:\n${link}\n\nПИН: ${pin}\n\nDigital Box`,
     de: `Hallo ${g.title},\n\nIhre Fotos sind fertig. Öffnen Sie Ihre Box hier:\n${link}\n\nPIN: ${pin}\n\nDigital Box`,
   }[g.lang]
+  $('ready-help').textContent = 'Copy this message now. The PIN is shown only once, but you can make a new one at any time.'
   $('ready').showModal()
+}
+
+// The couple gets one private link. From there they fill in the details and send the invitation to their guests.
+function readyInvite(i) {
+  const link = new URL(i.coupleLink, location.href).href
+  $('message').value = {
+    en: `Dear ${i.names},\n\nYour digital wedding invitation is ready. Add your details, photo and schedule here, then send it to your guests:\n${link}\n\nThis link is only for the two of you.\n\nDigital Box`,
+    mk: `Почитувани ${i.names},\n\nВашата дигитална покана за свадба е подготвена. Додајте ги деталите, фотографијата и распоредот тука, па испратете ја до гостите:\n${link}\n\nОвој линк е само за вас двајца.\n\nDigital Box`,
+    de: `Hallo ${i.names},\n\nIhre digitale Hochzeitseinladung ist bereit. Ergänzen Sie hier Angaben, Foto und Ablauf und schicken Sie sie dann an Ihre Gäste:\n${link}\n\nDieser Link ist nur für Sie beide.\n\nDigital Box`,
+  }[i.lang]
+  $('ready-help').textContent = 'Send this message to the couple. They fill in the rest themselves.'
+  $('ready').showModal()
+}
+async function drawInvites() {
+  const { invites } = await call('invites')
+  $('invites').replaceChildren(...invites.map(i => el('article', {},
+    el('div', {}, el('strong', { textContent: i.names }), el('small', { textContent: i.replies ? `${i.replies} ${i.replies === 1 ? 'reply' : 'replies'}, ${i.coming} coming` : 'No replies yet' })),
+    el('a', { className: 'btn quiet', href: demoApp.inviteLink(i.slug), target: '_blank', textContent: 'Open invitation' }),
+    el('a', { className: 'btn quiet', href: i.coupleLink, target: '_blank', textContent: 'Open couple’s page' }),
+    el('button', { className: 'btn quiet', textContent: 'Message for the couple', onclick: () => readyInvite(i) }))))
 }
 
 function drawList() {
@@ -106,6 +127,11 @@ $('edit').onsubmit = async e => {
     await reset()
   } catch (err) { error.textContent = err.message } finally { $('save').disabled = false }
 }
+$('invite-form').onsubmit = guard(async e => {
+  e.preventDefault()
+  const { invite } = await call('invites', { names: $('i-names').value, date: $('i-date').value, lang: $('i-lang').value })
+  $('invite-form').reset(); await drawInvites(); readyInvite(invite)
+})
 $('login').onsubmit = async e => {
   e.preventDefault()
   try { await call('login', { password: $('password').value }); $('password').value = ''; await start() } catch (err) { $('login').querySelector('.error').textContent = err.message }

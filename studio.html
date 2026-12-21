@@ -40,15 +40,26 @@
     <p>The cover on a phone</p>
   </aside>
   <section><h2>Your galleries</h2><div id="list"></div></section>
+  <section>
+    <h2>Wedding invitations</h2>
+    <form id="invite-form">
+      <label>Couple's names<input id="i-names" maxlength="80" required autocomplete="off" placeholder="Ana &amp; Marko"></label>
+      <label>Wedding date<input type="date" id="i-date"></label>
+      <label>Language<select id="i-lang"><option value="mk">Macedonian</option><option value="en">English</option><option value="de">German</option></select></label>
+      <button class="btn primary">Create invitation</button>
+    </form>
+    <div id="invites"></div>
+  </section>
 </main>
 <dialog id="ready" class="sheet" aria-labelledby="ready-title">
   <h2 id="ready-title">Ready to send</h2>
-  <p>Copy this message now. The PIN is shown only once, but you can make a new one at any time.</p>
+  <p id="ready-help"></p>
   <textarea id="message" rows="9" readonly aria-label="Message for the client"></textarea>
   <form method="dialog" class="actions"><button type="button" class="btn primary" id="copy">Copy message</button><button class="btn quiet">Done</button></form>
 </dialog>
 <p id="toast" role="status"></p>
 <script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
 <script src="static/demo.js"></script>
 <script type="module" src="static/studio.js"></script>
 </body>

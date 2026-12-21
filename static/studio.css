@@ -27,13 +27,16 @@ aside p { color: var(--soft); font-size: 14px; margin-top: 12px; text-align: cen
 .phone::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #000c); }
 .phone div { position: absolute; z-index: 1; left: 18px; right: 12px; bottom: 28px; display: grid; gap: 8px; font-size: 13px; }
 .phone strong { font: 400 44px/.9 var(--display); overflow-wrap: anywhere; }
-#list { margin-top: 18px; }
-#list article { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
-#list article > div { margin-right: auto; }
-#list strong { font: 400 27px/1.2 var(--display); display: block; }
-#list small { color: var(--soft); font-size: 14px; }
+#list, #invites { margin-top: 18px; }
+#invite-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 14px; align-items: end; margin-top: 18px; }
+#invite-form .btn { min-height: 46px; }
+article { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 0; border-top: 1px solid var(--line); }
+article > div { margin-right: auto; }
+article strong { font: 400 27px/1.2 var(--display); display: block; }
+article small { color: var(--soft); font-size: 14px; }
 .sheet textarea { margin-bottom: 18px; }
 @media (max-width: 860px) {
   main { grid-template-columns: minmax(0, 1fr); }
   aside { justify-self: center; }
+  #invite-form { grid-template-columns: minmax(0, 1fr); }
 }

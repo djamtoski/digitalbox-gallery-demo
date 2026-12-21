@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Box</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/studio.css">
+<link rel="stylesheet" href="static/couple.css">
+<link rel="stylesheet" href="static/demo.css">
+</head>
+<body>
+<header><img src="https://digitalbox.mk/__l5e/assets-v1/0490c7e7-5a63-4c57-a696-cf21f2bdc573/digital-box-monogram.png" alt="Digital Box"><h1 id="heading"></h1></header>
+<p id="blocked" hidden></p>
+<main id="app" hidden>
+  <p id="demo-note">This is a demo with made-up names. Everything you change stays in this browser.</p>
+  <section class="share">
+    <h2 data-t="share"></h2><p data-t="shareHelp"></p>
+    <div class="actions"><button class="btn primary" id="copy" data-t="copy"></button><a class="btn quiet" id="open" target="_blank" data-t="open"></a></div>
+  </section>
+  <section><h2 id="count"></h2><p id="count-more"></p><div id="replies"></div></section>
+  <form id="edit">
+    <h2 data-t="details"></h2>
+    <label><span data-t="names"></span><input id="names" maxlength="80" required autocomplete="off"></label>
+    <div class="pair">
+      <label><span data-t="date"></span><input type="date" id="date"></label>
+      <label><span data-t="replyBy"></span><input type="date" id="replyBy"></label>
+    </div>
+    <div class="pair">
+      <label><span data-t="place"></span><input id="place" maxlength="80" autocomplete="off"></label>
+      <label><span data-t="language"></span><select id="lang"><option value="mk">Македонски</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    </div>
+    <label><span data-t="message"></span><textarea id="message" rows="3" maxlength="400"></textarea></label>
+    <fieldset><legend data-t="day"></legend><div id="events"></div><button type="button" class="btn quiet" id="add" data-t="add"></button></fieldset>
+    <label><span data-t="photo"></span><input type="file" id="file" accept="image/*"></label>
+    <p class="error" id="error" role="alert"></p>
+    <div class="actions"><button class="btn primary" id="save" data-t="save"></button></div>
+  </form>
+</main>
+<p id="toast" role="status"></p>
+<script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
+<script src="static/demo.js"></script>
+<script type="module" src="static/couple.js"></script>
+</body>
+</html>
