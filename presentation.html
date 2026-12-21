@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Box presentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<style>
+body { min-height: 100svh; display: grid; place-content: center; padding: 24px; background: #000; }
+h1 { font-size: clamp(46px, 9vw, 76px); line-height: 1; }
+form { margin-top: 26px; width: min(420px, calc(100vw - 48px)); }
+label { display: block; margin-bottom: 8px; }
+form div { display: flex; gap: 10px; }
+input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 1px solid #fff6; border-radius: 6px; background: var(--field); font-size: 17px; }
+form .btn { min-height: 50px; }
+#state { margin: 12px 0 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The presentation</h1>
+  <form id="form">
+    <label for="code">Enter the code you were sent</label>
+    <div><input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="btn primary" id="open">Open</button></div>
+    <p id="state" class="error" role="status"></p>
+    <a href="start.html">Back to all demos</a>
+  </form>
+</main>
+<script type="module">
+// The presentation is stored encrypted (AES-GCM, key from the code with PBKDF2). See lock() in demo-pages/build.mjs.
+const $ = id => document.getElementById(id), KEEP = 'dbx-deck-code'
+const clean = s => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+async function open(code) {
+  $('open').disabled = true; $('state').textContent = 'Opening…'
+  let file
+  try {
+    const res = await fetch('static/presentation.bin')
+    if (!res.ok) throw 0
+    file = new Uint8Array(await res.arrayBuffer())
+  } catch { $('open').disabled = false; $('state').textContent = 'The presentation didn’t load. Check your connection and try again.'; return }
+  let html
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey'])
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: file.slice(0, 16), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+    const zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: file.slice(16, 28) }, key, file.slice(28))
+    html = await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+  } catch {
+    try { sessionStorage.removeItem(KEEP) } catch {}
+    $('open').disabled = false; $('state').textContent = 'That code doesn’t open it. Check it and try again.'; $('code').select(); return
+  }
+  try { sessionStorage.setItem(KEEP, code) } catch {}
+  document.open(); document.write(html); document.close()
+}
+$('form').onsubmit = e => { e.preventDefault(); open(clean($('code').value)) }
+// The code can come from the link (#code). After a reload the address holds the slide number, so the code is kept for this tab.
+const fromLink = clean(decodeURIComponent(location.hash.slice(1)))
+let code = fromLink.length >= 8 ? fromLink : ''
+if (code) history.replaceState(null, '', location.pathname)
+else try { code = sessionStorage.getItem(KEEP) } catch {}
+if (code) open(code)
+else $('code').focus()
+</script>
+</body>
+</html>

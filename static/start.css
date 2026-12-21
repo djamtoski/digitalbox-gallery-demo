@@ -1,0 +1,28 @@
+header { position: relative; height: 62svh; min-height: 380px; background: #000; color: #fff; overflow: hidden; }
+header img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; }
+header::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 40%, #000d); }
+header div { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 26px; }
+h1 { font-size: clamp(50px, 14vw, 64px); line-height: .98; letter-spacing: -.02em; }
+header p { margin-top: 14px; max-width: 26em; font-size: 17px; }
+main { padding: 0 22px 40px; }
+section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+h2 { font-size: 40px; line-height: 1.05; letter-spacing: -.01em; }
+h2 + p { margin-top: 6px; font-size: 17px; }
+ol { margin: 18px 0 24px; padding-left: 1.3em; color: var(--soft); display: grid; gap: 7px; }
+ol strong { color: var(--ink); font-weight: 600; }
+section .btn { min-height: 48px; }
+footer { padding-top: 34px; color: var(--soft); max-width: 36em; }
+footer .btn { margin: 18px 0 10px; color: var(--ink); }
+@media (min-width: 960px) {
+  body { display: grid; grid-template-columns: 5fr 7fr; }
+  header { position: sticky; top: 0; height: 100vh; }
+  header div { left: 48px; right: 40px; bottom: 52px; }
+  h1 { font-size: clamp(64px, 6.4vw, 104px); }
+  main { padding: 24px clamp(48px, 6vw, 110px) 60px; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
+  section > :not(.btn) { grid-column: 1; }
+  section > h2, section > h2 + p { grid-column: 1 / -1; }
+  h2 { font-size: 48px; }
+  ol { margin-bottom: 0; }
+  section .btn { grid-column: 2; grid-row: 3; width: 212px; }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="stone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Box demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/start.css">
+</head>
+<body>
+<header>
+  <img src="static/start.jpg" alt="">
+  <div>
+    <h1>Try everything here</h1>
+    <p>Start at the top and work your way down.</p>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>The presentation</h2>
+    <p>How digitalbox.mk is doing today, what we fix first, and the new ideas.</p>
+    <ol>
+      <li>Open it on a computer if you can.</li>
+      <li id="code-step">Enter the code you were sent.</li>
+      <li>Press the right arrow to go forward. On a phone, turn it sideways and tap.</li>
+    </ol>
+    <a class="btn primary" id="deck" href="presentation.html">Open the presentation</a>
+  </section>
+  <section>
+    <h2>Client gallery</h2>
+    <p>What a couple sees when their photos are ready.</p>
+    <ol>
+      <li>Enter the PIN <strong>120926</strong>.</li>
+      <li>Tap the heart on the photos you like.</li>
+      <li>Download one photo, or your favourites.</li>
+    </ol>
+    <a class="btn quiet" href="./">Open the gallery</a>
+  </section>
+  <section>
+    <h2>Your studio page</h2>
+    <p>Where you create galleries and invitations.</p>
+    <ol>
+      <li>Choose a folder and a cover photo, then create the gallery.</li>
+      <li>Copy the message for the couple.</li>
+      <li>Further down, create a wedding invitation with two names and a date.</li>
+    </ol>
+    <a class="btn quiet" href="studio.html">Open the studio page</a>
+  </section>
+  <section>
+    <h2>Wedding invitation</h2>
+    <p>What the guests receive. It looks best on a phone.</p>
+    <ol>
+      <li>Scroll through the day.</li>
+      <li>Reply as if you were a guest.</li>
+      <li>Try Macedonian or German in the top corner.</li>
+    </ol>
+    <a class="btn quiet" href="invite.html">Open the invitation</a>
+  </section>
+  <section>
+    <h2>The couple’s page</h2>
+    <p>Where the couple sees who is coming and changes their invitation.</p>
+    <ol>
+      <li>Find the reply you just sent, at the top of the list.</li>
+      <li>Change the message or a time, then save.</li>
+      <li>Open the invitation again to see the change.</li>
+    </ol>
+    <a class="btn quiet" href="couple.html#demo">Open the couple’s page</a>
+  </section>
+  <footer>
+    <p>The names are made up, and nothing you do here reaches anyone. Replies and galleries stay in this browser, so another phone won’t show them.</p>
+    <button class="btn quiet" id="reset">Clear my changes</button>
+    <p id="reset-done" role="status"></p>
+  </footer>
+</main>
+<script>
+// A link that ends in #code opens the presentation without typing it. The part after # is never sent to the server.
+if (location.hash.length > 1) { document.getElementById('deck').href += location.hash; document.getElementById('code-step').remove() }
+document.getElementById('reset').onclick = () => {
+  try {
+    for (const k of Object.keys(localStorage)) if (/^(dbx-|box-)/.test(k)) localStorage.removeItem(k)
+    sessionStorage.removeItem('dbx-demo')
+    document.getElementById('reset-done').textContent = 'Cleared. Everything is back to how it started.'
+  } catch { document.getElementById('reset-done').textContent = 'This browser doesn’t save anything, so there is nothing to clear.' }
+}
+</script>
+</body>
+</html>
