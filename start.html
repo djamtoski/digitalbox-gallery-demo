@@ -46,7 +46,7 @@
     <ol>
       <li>Choose a folder and a cover photo, then create the gallery.</li>
       <li>Copy the message for the couple.</li>
-      <li>Further down, create a wedding invitation with two names and a date.</li>
+      <li>Further down, create a wedding invitation with two names, an email address and a date.</li>
     </ol>
     <a class="btn quiet" href="studio.html">Open the studio page</a>
   </section>
@@ -64,11 +64,12 @@
     <h2>The couple’s page</h2>
     <p>Where the couple sees who is coming and changes their invitation.</p>
     <ol>
-      <li>Find the reply you just sent, at the top of the list.</li>
+      <li>Press “Send code”, then type the code the page shows. Real couples get it by email.</li>
+      <li>Accept the reply from Stefan and remove the spam. Your own reply waits there too, unless you used a name from the list.</li>
+      <li>See who hasn’t replied yet, and add a family to the list.</li>
       <li>Change the message or a time, then save.</li>
-      <li>Open the invitation again to see the change.</li>
     </ol>
-    <a class="btn quiet" href="couple.html#demo">Open the couple’s page</a>
+    <a class="btn quiet" href="couple.html">Open the couple’s page</a>
   </section>
   <footer>
     <p>The names are made up, and nothing you do here reaches anyone. Replies and galleries stay in this browser, so another phone won’t show them.</p>
@@ -82,7 +83,7 @@ if (location.hash.length > 1) { document.getElementById('deck').href += location
 document.getElementById('reset').onclick = () => {
   try {
     for (const k of Object.keys(localStorage)) if (/^(dbx-|box-)/.test(k)) localStorage.removeItem(k)
-    sessionStorage.removeItem('dbx-demo')
+    sessionStorage.removeItem('dbx-demo'); sessionStorage.removeItem('dbx-demo-couples')
     document.getElementById('reset-done').textContent = 'Cleared. Everything is back to how it started.'
   } catch { document.getElementById('reset-done').textContent = 'This browser doesn’t save anything, so there is nothing to clear.' }
 }

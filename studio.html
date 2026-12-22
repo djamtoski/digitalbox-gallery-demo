@@ -44,6 +44,8 @@
     <h2>Wedding invitations</h2>
     <form id="invite-form">
       <label>Couple's names<input id="i-names" maxlength="80" required autocomplete="off" placeholder="Ana &amp; Marko"></label>
+      <label>Couple's email<input type="email" id="i-email" maxlength="120" required autocomplete="off"></label>
+      <label>Second email (optional)<input type="email" id="i-email2" maxlength="120" autocomplete="off"></label>
       <label>Wedding date<input type="date" id="i-date"></label>
       <label>Language<select id="i-lang"><option value="mk">Macedonian</option><option value="en">English</option><option value="de">German</option></select></label>
       <button class="btn primary">Create invitation</button>
@@ -56,6 +58,15 @@
   <p id="ready-help"></p>
   <textarea id="message" rows="9" readonly aria-label="Message for the client"></textarea>
   <form method="dialog" class="actions"><button type="button" class="btn primary" id="copy">Copy message</button><button class="btn quiet">Done</button></form>
+</dialog>
+<dialog id="emails" class="sheet" aria-labelledby="emails-title">
+  <h2 id="emails-title">Change email</h2>
+  <p>Sign-in codes go to these addresses. Changing them signs the couple out everywhere.</p>
+  <form id="emails-form">
+    <label>Couple's email<input type="email" id="e-email" maxlength="120" required autocomplete="off"></label>
+    <label>Second email (optional)<input type="email" id="e-email2" maxlength="120" autocomplete="off"></label>
+    <div class="actions"><button class="btn primary">Save</button><button type="button" class="btn quiet" id="emails-cancel">Cancel</button></div>
+  </form>
 </dialog>
 <p id="toast" role="status"></p>
 <script src="static/demo-data.js"></script>

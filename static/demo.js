@@ -2,7 +2,7 @@
 // Nothing is sent anywhere and the PIN protects nothing. The real app checks it on a server.
 {
   const { base, sections, gallery } = globalThis.demoData
-  const { addReply, coupleView, demoInvite, editInvite, guestView, newKey, removeReply } = globalThis.demoInvites
+  const { addReply, cleanEmails, coupleAction, coupleView, demoInvite, editInvite, guestView, newKey, upgrade } = globalThis.demoInvites
   const KEY = 'dbx-demo'
   const items = new Map(sections.flatMap(s => s.items.map(i => [i.id, { ...i, section: s.name }])))
   const publicSections = sections.map(s => ({ name: s.name, items: s.items.map(({ grid, full, ...i }) => i) }))
@@ -12,8 +12,13 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(memory)) } catch {} }
   let invites = [structuredClone(demoInvite)]
   try { invites = JSON.parse(localStorage.getItem(`${KEY}-invites`)) ?? invites } catch {}
+  invites.forEach(upgrade)
   const saveInvites = () => { try { localStorage.setItem(`${KEY}-invites`, JSON.stringify(invites)) } catch {} }
-  const inviteLinks = i => ({ slug: i.slug, names: i.names, date: i.date, lang: i.lang, coming: coupleView(i).coming, replies: i.replies.length, coupleLink: `couple.html?i=${i.slug}#${i.key}` })
+  const inviteLinks = i => ({ slug: i.slug, names: i.names, date: i.date, lang: i.lang, emails: i.emails, coming: coupleView(i).coming, waiting: coupleView(i).waiting, replies: i.replies.length, coupleLink: `couple.html?i=${i.slug}` })
+  // The real app emails the code. Here the page shows it, and signing in only lasts for this visit.
+  const codes = {}, couples = new Set()
+  try { for (const s of JSON.parse(sessionStorage.getItem(`${KEY}-couples`)) ?? []) couples.add(s) } catch {}
+  const saveCouples = () => { try { sessionStorage.setItem(`${KEY}-couples`, JSON.stringify([...couples])) } catch {} }
   const asDataUrl = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob) })
   async function respondInvite(slug, action, init, data) {
     const inv = invites.find(i => i.slug === slug)
@@ -21,10 +26,20 @@
     try {
       if (!action) return reply(guestView(inv))
       if (action === 'reply') { const { id } = addReply(inv, data); saveInvites(); return reply({ id }) }
-      if (init.headers?.['x-couple-key'] !== inv.key) return reply({ error: 'key' }, 401)
-      if (action === 'couple/remove') removeReply(inv, data.id)
-      else if (action === 'couple/photo') inv.photo = await asDataUrl(init.body)
-      else if (data) editInvite(inv, data)
+      if (action === 'login') {
+        if (!inv.emails.includes(data.email.trim().toLowerCase())) return reply({ ok: true })
+        codes[slug] = newPin()
+        return reply({ ok: true, demoCode: codes[slug] })
+      }
+      if (action === 'login/code') {
+        if (!codes[slug] || data.code.replace(/\s/g, '') !== codes[slug]) return reply({ error: 'code' }, 401)
+        delete codes[slug]; couples.add(slug); saveCouples()
+        return reply({ ok: true })
+      }
+      if (action === 'logout') { couples.delete(slug); saveCouples(); return reply({ ok: true }) }
+      if (!couples.has(slug)) return reply({ error: 'login', demoEmail: inv.emails[0] }, 401)
+      if (action === 'couple/photo') inv.photo = await asDataUrl(init.body)
+      else if (data && !coupleAction(inv, action, data)) return reply({ error: 'missing' }, 404)
       saveInvites()
       return reply(coupleView(inv))
     } catch (err) { return reply({ error: err.message }, err.status ?? 500) }
@@ -45,9 +60,15 @@
     if ((m = path.match(/^i\/([\w-]+)(?:\/(.+))?$/))) return respondInvite(m[1], m[2], init, data)
     if (path === 'studio/invites') {
       if (!data) return reply({ invites: invites.map(inviteLinks) })
-      const inv = editInvite({ slug: `invite-${newKey().slice(0, 6)}`, key: newKey(), photo: '', replies: [] }, data)
+      const inv = editInvite({ slug: `invite-${newKey().slice(0, 6)}`, emails: cleanEmails(data.emails), photo: '', families: [], replies: [] }, data)
       invites.unshift(inv); saveInvites()
       return reply({ invite: inviteLinks(inv) }, 201)
+    }
+    if ((m = path.match(/^studio\/invites\/([\w-]+)$/))) {
+      const inv = invites.find(i => i.slug === m[1])
+      if (!inv) return reply({ error: 'Not found' }, 404)
+      inv.emails = cleanEmails(data.emails); couples.delete(inv.slug); saveCouples(); saveInvites()
+      return reply({ invite: inviteLinks(inv) })
     }
     if ((m = path.match(/^g\/([\w-]*)(?:\/(\w+))?$/))) {
       const g = find(m[1])

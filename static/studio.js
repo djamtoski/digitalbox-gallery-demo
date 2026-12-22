@@ -8,7 +8,7 @@ function toast(text) { $('toast').textContent = text; $('toast').classList.add('
 async function call(path, data) {
   const res = await demoApp.fetch(`/api/studio/${path}`, data === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
   const out = await res.json()
-  if (!res.ok) throw Object.assign(new Error(out.error), { status: res.status })
+  if (!res.ok) throw Object.assign(new Error({ email: 'Check the email address.', names: 'Add the couple’s names.' }[out.error] ?? out.error), { status: res.status })
   return out
 }
 const guard = fn => async (...a) => { try { await fn(...a) } catch (e) { toast(e.message) } }
@@ -76,24 +76,32 @@ function ready(g, pin) {
   $('ready').showModal()
 }
 
-// The couple gets one private link. From there they fill in the details and send the invitation to their guests.
+// The couple signs in with a code sent to their email, fills in the details and sends the invitation to their guests.
 function readyInvite(i) {
   const link = new URL(i.coupleLink, location.href).href
   $('message').value = {
-    en: `Dear ${i.names},\n\nYour digital wedding invitation is ready. Add your details, photo and schedule here, then send it to your guests:\n${link}\n\nThis link is only for the two of you.\n\nDigital Box`,
-    mk: `Почитувани ${i.names},\n\nВашата дигитална покана за свадба е подготвена. Додајте ги деталите, фотографијата и распоредот тука, па испратете ја до гостите:\n${link}\n\nОвој линк е само за вас двајца.\n\nDigital Box`,
-    de: `Hallo ${i.names},\n\nIhre digitale Hochzeitseinladung ist bereit. Ergänzen Sie hier Angaben, Foto und Ablauf und schicken Sie sie dann an Ihre Gäste:\n${link}\n\nDieser Link ist nur für Sie beide.\n\nDigital Box`,
+    en: `Dear ${i.names},\n\nYour digital wedding invitation is ready. Add your details, photo and schedule here, then send it to your guests:\n${link}\n\nTo sign in, enter this email address and we will send you a code: ${i.emails.join(' / ')}\n\nDigital Box`,
+    mk: `Почитувани ${i.names},\n\nВашата дигитална покана за свадба е подготвена. Додајте ги деталите, фотографијата и распоредот тука, па испратете ја до гостите:\n${link}\n\nЗа најава внесете ја оваа е-пошта и ќе ви испратиме код: ${i.emails.join(' / ')}\n\nDigital Box`,
+    de: `Hallo ${i.names},\n\nIhre digitale Hochzeitseinladung ist bereit. Ergänzen Sie hier Angaben, Foto und Ablauf und schicken Sie sie dann an Ihre Gäste:\n${link}\n\nZum Anmelden geben Sie diese E-Mail-Adresse ein, dann schicken wir Ihnen einen Code: ${i.emails.join(' / ')}\n\nDigital Box`,
   }[i.lang]
   $('ready-help').textContent = 'Send this message to the couple. They fill in the rest themselves.'
   $('ready').showModal()
 }
+let changing = null
+function changeEmails(i) {
+  changing = i.slug
+  $('e-email').value = i.emails[0] ?? ''; $('e-email2').value = i.emails[1] ?? ''
+  $('emails').showModal()
+}
+const replyCount = i => [i.replies ? `${i.replies} ${i.replies === 1 ? 'reply' : 'replies'}, ${i.coming} coming` : 'No replies yet', ...(i.waiting ? [`${i.waiting} not on the couple’s list`] : [])].join(', ')
 async function drawInvites() {
   const { invites } = await call('invites')
   $('invites').replaceChildren(...invites.map(i => el('article', {},
-    el('div', {}, el('strong', { textContent: i.names }), el('small', { textContent: i.replies ? `${i.replies} ${i.replies === 1 ? 'reply' : 'replies'}, ${i.coming} coming` : 'No replies yet' })),
+    el('div', {}, el('strong', { textContent: i.names }), el('small', { textContent: replyCount(i) }), el('small', { textContent: i.emails.join(', ') || 'No email yet, so the couple can’t sign in' })),
     el('a', { className: 'btn quiet', href: demoApp.inviteLink(i.slug), target: '_blank', textContent: 'Open invitation' }),
     el('a', { className: 'btn quiet', href: i.coupleLink, target: '_blank', textContent: 'Open couple’s page' }),
-    el('button', { className: 'btn quiet', textContent: 'Message for the couple', onclick: () => readyInvite(i) }))))
+    el('button', { className: 'btn quiet', textContent: 'Message for the couple', onclick: () => readyInvite(i) }),
+    el('button', { className: 'btn quiet', textContent: 'Change email', onclick: () => changeEmails(i) }))))
 }
 
 function drawList() {
@@ -129,8 +137,14 @@ $('edit').onsubmit = async e => {
 }
 $('invite-form').onsubmit = guard(async e => {
   e.preventDefault()
-  const { invite } = await call('invites', { names: $('i-names').value, date: $('i-date').value, lang: $('i-lang').value })
+  const { invite } = await call('invites', { names: $('i-names').value, emails: [$('i-email').value, $('i-email2').value], date: $('i-date').value, lang: $('i-lang').value })
   $('invite-form').reset(); await drawInvites(); readyInvite(invite)
+})
+$('emails-cancel').onclick = () => $('emails').close()
+$('emails-form').onsubmit = guard(async e => {
+  e.preventDefault()
+  await call(`invites/${changing}`, { emails: [$('e-email').value, $('e-email2').value] })
+  $('emails').close(); await drawInvites(); toast('Email changed')
 })
 $('login').onsubmit = async e => {
   e.preventDefault()
