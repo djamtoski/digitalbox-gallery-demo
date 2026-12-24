@@ -1,0 +1,9 @@
+.demo-hint { margin-top: 18px; color: #c9c5bd; font-size: 14px; }
+.demo-hint a { color: inherit; }
+body > #demo-note { margin: 0 clamp(18px, 4vw, 56px) 16px; max-width: 640px; }
+footer .demo-foot { font-size: 15px; }
+footer .demo-foot a { color: inherit; font-weight: 400; padding: 0; display: inline; }
+
+html:not([lang=mk]) .mk, html:not([lang=en]) .en, html:not([lang=de]) .de { display: none; }
+.sample-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+footer .sample-links a { padding: 0 20px; font-weight: 600; display: inline-flex; text-decoration: none; }

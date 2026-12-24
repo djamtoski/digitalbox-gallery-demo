@@ -1,0 +1,38 @@
+html:not([lang=mk]) .mk, html[lang=mk] .en { display: none; }
+#stage { display: none; }
+header { position: relative; display: flex; align-items: flex-end; min-height: 86svh; color: #fff; background: #14100d; --focus: var(--yellow); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; }
+header::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(#0006, #0000 24%, #0000 38%, #000d 78%); }
+header > div { position: relative; z-index: 2; padding: 0 22px 34px; }
+#switch { position: absolute; z-index: 2; top: 10px; right: 10px; min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-weight: 500; }
+h1 { font-size: clamp(50px, 13.5vw, 66px); line-height: .96; letter-spacing: -.02em; }
+header p { margin: 14px 0 22px; max-width: 24em; font-size: 17px; }
+.btn { min-height: 48px; }
+section, footer { padding: 52px 22px; }
+section + section, footer { border-top: 1px solid var(--line); }
+h2 { font-size: 42px; line-height: 1.05; letter-spacing: -.01em; }
+h3 { margin: 0; font: 600 18px/1.4 var(--text); }
+ol, ul { margin: 22px 0 0; padding-left: 1.25em; display: grid; gap: 12px; max-width: 34em; font-size: 17px; }
+.list { margin-top: 24px; max-width: 460px; padding: 26px 24px 12px; border-radius: 6px; background: #0d0d0d; color: #fff; }
+.list strong { font: 400 38px/1.1 var(--display); }
+.list p { margin: 6px 0 16px; color: #b9b5ad; }
+.list div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid #ffffff2b; }
+.list b { font-weight: 500; }
+.try { max-width: 36em; margin-top: 30px; }
+.try p { margin: 6px 0 16px; color: var(--soft); }
+footer { color: var(--soft); }
+footer p { max-width: 34em; }
+footer .btn { margin: 18px 0 10px; color: var(--ink); }
+@media (min-width: 1000px) {
+  body { display: grid; grid-template-columns: minmax(400px, 5fr) 7fr; }
+  #stage { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; background: #000; }
+  .phone { height: min(800px, calc(100vh - 64px)); aspect-ratio: 9 / 19; overflow: hidden; border: 1px solid #ffffff40; border-radius: 34px; background: #000; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  header { min-height: 0; padding-top: 72px; background: none; color: var(--ink); --focus: var(--ink); }
+  .photo, header::before { display: none; }
+  #switch { right: clamp(40px, 5vw, 90px); top: 18px; padding: 0; }
+  header > div, section, footer { padding-left: clamp(48px, 6vw, 110px); padding-right: clamp(40px, 5vw, 90px); }
+  h1 { font-size: clamp(60px, 5.6vw, 92px); max-width: 9em; }
+  header p { font-size: 19px; }
+  h2 { font-size: 48px; }
+}

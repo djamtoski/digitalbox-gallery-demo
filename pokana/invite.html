@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Box</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/invite.css">
+<link rel="stylesheet" href="static/demo.css">
+</head>
+<body class="closed" data-theme="stone">
+<div class="box" aria-hidden="true">
+  <div class="lid left"><img src="static/logo.png" alt=""></div>
+  <div class="lid right"><img src="static/logo.png" alt=""></div>
+</div>
+<p id="missing" hidden></p>
+<main id="invite" hidden>
+  <header class="cover">
+    <img id="photo" alt="" hidden>
+    <select id="lang" aria-label="Language"><option value="mk">МК</option><option value="en">EN</option><option value="de">DE</option></select>
+    <div class="cover-text">
+      <h1 id="names"></h1>
+      <p id="when"></p>
+      <button class="btn primary" id="to-reply" data-t="reply"></button>
+    </div>
+  </header>
+  <p id="message"></p>
+  <section id="day" aria-labelledby="day-title">
+    <h2 id="day-title" class="sr" data-t="day"></h2>
+    <ol id="events"></ol>
+  </section>
+  <section id="reply">
+    <h2 data-t="question"></h2>
+    <p id="reply-by"></p>
+    <form id="form">
+      <fieldset class="choice">
+        <legend class="sr" data-t="question"></legend>
+        <label><input type="radio" name="coming" value="yes" required><span data-t="yes"></span></label>
+        <label><input type="radio" name="coming" value="no"><span data-t="no"></span></label>
+      </fieldset>
+      <label><span data-t="name"></span><input id="name" maxlength="80" minlength="2" autocomplete="name" required></label>
+      <div id="guests-row" hidden><span id="guests-label" data-t="guests"></span>
+        <div class="stepper"><button type="button" id="less">−</button><output id="guests" aria-labelledby="guests-label">1</output><button type="button" id="more">+</button></div>
+      </div>
+      <label><span data-t="note"></span><textarea id="note" rows="2" maxlength="300"></textarea></label>
+      <label class="sr" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+      <p id="error" role="alert"></p>
+      <button class="btn primary" id="send" data-t="send"></button>
+    </form>
+    <div id="done" hidden tabindex="-1">
+      <p id="done-text"></p>
+      <div class="actions"><button class="btn quiet" id="calendar" data-t="calendar"></button><button class="btn quiet" id="change" data-t="change"></button></div>
+    </div>
+  </section>
+  <footer>
+    <a href="https://digitalbox.mk/"><img src="static/logo.png" alt="Digital Box"></a>
+    <p><span data-t="getting"></span><br><a href="https://digitalbox.mk/booking" data-t="check"></a></p>
+    <p class="demo-foot"><span class="mk">Ова е пример со измислени имиња. Одговорите остануваат само во овој прелистувач.</span><span class="en">This is a sample with made-up names. Replies stay in this browser only.</span><span class="de">Dies ist ein Beispiel mit erfundenen Namen. Antworten bleiben nur in diesem Browser.</span></p>
+    <div class="sample-links"><button class="btn quiet" id="next-guest"><span class="mk">Одговори како друг гостин</span><span class="en">Reply as another guest</span><span class="de">Als anderer Gast antworten</span></button><a class="btn quiet" id="to-couple" href="couple.html"><span class="mk">Страница на младенците</span><span class="en">The couple’s page</span><span class="de">Die Seite des Paares</span></a></div>
+  </footer>
+</main>
+<script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
+<script src="static/demo.js"></script>
+<script type="module" src="static/invite.js"></script>
+<script>
+// One phone normally sends one reply. For the sample, this forgets it so you can play the next guest.
+{
+  const slug = demoApp.invite()
+  if (self !== top) { // shown inside the phone on the presentation page
+    document.documentElement.style.scrollbarWidth = 'none'
+    for (const a of document.querySelectorAll('footer a')) a.target = '_blank'
+  }
+  document.getElementById('to-couple').href = 'couple.html?i=' + slug
+  document.getElementById('next-guest').onclick = () => { try { localStorage.removeItem('box-reply-' + slug) } catch {} location.hash = 'reply'; location.reload() }
+}
+</script>
+</body>
+</html>
