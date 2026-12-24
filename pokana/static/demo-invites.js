@@ -414,6 +414,71 @@ demoInvites.samples = [
     "family": null
    }
   ]
+ },
+ {
+  "slug": "elena-david",
+  "emails": [
+   "elena@example.com",
+   "david@example.com"
+  ],
+  "names": "Елена и Давид",
+  "date": "2027-08-21",
+  "replyBy": "2027-07-20",
+  "place": "Битола",
+  "lang": "mk",
+  "photo": "",
+  "message": "Би сакале да го споделиме овој ден со вас.",
+  "events": [
+   {
+    "time": "17:00",
+    "title": "Венчавка",
+    "place": "Битола"
+   },
+   {
+    "time": "20:00",
+    "title": "Вечера и веселба",
+    "place": "Битола"
+   }
+  ],
+  "families": [
+   {
+    "id": "g1",
+    "name": "Семејство Петрови",
+    "guests": 3
+   },
+   {
+    "id": "g2",
+    "name": "Марија",
+    "guests": 1
+   }
+  ],
+  "replies": [
+   {
+    "id": "t1",
+    "name": "Семејство Петрови",
+    "coming": true,
+    "guests": 3,
+    "note": "",
+    "at": 0,
+    "family": "g1"
+   }
+  ]
+ },
+ {
+  "slug": "lena-nikola",
+  "emails": [
+   "lena@example.com"
+  ],
+  "names": "Lena & Nikola",
+  "date": "2027-09-11",
+  "replyBy": "",
+  "place": "",
+  "lang": "de",
+  "photo": "",
+  "message": "",
+  "events": [],
+  "families": [],
+  "replies": []
  }
 ]
 demoInvites.demoInvite = demoInvites.samples[0]

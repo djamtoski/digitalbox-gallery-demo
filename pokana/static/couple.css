@@ -1,5 +1,6 @@
 main { grid-template-columns: minmax(0, 640px); gap: 56px; }
 .share p, #count-more { color: var(--soft); margin: 8px 0 18px; }
+#deleted { color: var(--soft); max-width: 34em; }
 #count { font-size: 46px; }
 #login { max-width: 480px; padding: 16px clamp(18px, 4vw, 56px); }
 #login form, #guests-form { display: grid; gap: 18px; }

@@ -3,7 +3,7 @@
 {
   const { base, sections, gallery } = globalThis.demoData
   const { addReply, cleanEmails, coupleAction, coupleView, demoInvite, editInvite, guestView, newKey, upgrade } = globalThis.demoInvites
-  const KEY = 'dbx-pokana'
+  const KEY = 'dbx-pokana-2'
   const items = new Map(sections.flatMap(s => s.items.map(i => [i.id, { ...i, section: s.name }])))
   const publicSections = sections.map(s => ({ name: s.name, items: s.items.map(({ grid, full, ...i }) => i) }))
 
@@ -11,9 +11,19 @@
   try { memory = JSON.parse(localStorage.getItem(KEY)) ?? memory } catch {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(memory)) } catch {} }
   let invites = structuredClone(globalThis.demoInvites.samples)
-  try { invites = JSON.parse(localStorage.getItem(`${KEY}-invites`)) ?? invites } catch {}
-  invites.forEach(upgrade)
-  const saveInvites = () => { try { localStorage.setItem(`${KEY}-invites`, JSON.stringify(invites)) } catch {} }
+  // Read again before every request, so a reply sent in one tab is not lost when another tab saves.
+  let saved = true
+  const loadInvites = () => { if (saved) try { invites = JSON.parse(localStorage.getItem(`${KEY}-invites`)) ?? invites } catch {} invites.forEach(upgrade) }
+  loadInvites()
+  const saveInvites = () => { try { localStorage.setItem(`${KEY}-invites`, JSON.stringify(invites)); saved = true } catch { saved = false } }
+  function reset() {
+    loadInvites()
+    try {
+      for (const i of invites) localStorage.removeItem(`box-reply-${i.slug}`)
+      for (const k of ['invites', 'lang']) localStorage.removeItem(`${KEY}-${k}`)
+      sessionStorage.removeItem(`${KEY}-couples`)
+    } catch {}
+  }
   const inviteLinks = i => ({ slug: i.slug, names: i.names, date: i.date, lang: i.lang, emails: i.emails, coming: coupleView(i).coming, waiting: coupleView(i).waiting, replies: i.replies.length, coupleLink: `couple.html?i=${i.slug}` })
   // The real app emails the code. Here the page shows it, and signing in only lasts for this visit.
   const codes = {}, couples = new Set()
@@ -56,6 +66,7 @@
 
   async function respond(url, init = {}) {
     const path = url.replace(/^\/api\//, ''), data = typeof init.body === 'string' ? JSON.parse(init.body) : null
+    loadInvites()
     let m
     if ((m = path.match(/^i\/([\w-]+)(?:\/(.+))?$/))) return respondInvite(m[1], m[2], init, data)
     if (path === 'studio/invites') {
@@ -101,7 +112,7 @@
   const media = (kind, id) => base + (kind === 'thumb' ? items.get(id).grid : items.get(id).full)
   const invite = () => new URLSearchParams(location.search).get('i') ?? demoInvite.slug
   const invitePhoto = s => { const p = invites.find(i => i.slug === s).photo; return p === 'sample' ? 'static/invite-sample.jpg' : p }
-  globalThis.demoApp = { fetch: respond, slug, media, invite, invitePhoto, link: s => new URL(`./?g=${s}`, location.href).href, inviteLink: s => new URL(`invite.html?i=${s}`, location.href).href }
+  globalThis.demoApp = { fetch: respond, reset, slug, media, invite, invitePhoto, link: s => new URL(`./?g=${s}`, location.href).href, inviteLink: s => new URL(`invite.html?i=${s}`, location.href).href }
 
   // A minimal ZIP writer. Photos are already compressed, so they are stored as they are.
   const table = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n })

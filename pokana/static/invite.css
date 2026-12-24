@@ -22,6 +22,9 @@ body.closed { overflow: hidden; background: #000; }
 #lang { position: absolute; top: 14px; right: 14px; height: 44px; padding: 0 6px; border: 0; background: none; color: #fff; cursor: pointer; }
 #lang option { color: #000; background: #fff; }
 
+#human:empty { display: none; }
+#privacy { margin-top: 22px; max-width: 34em; font-size: 15px; color: var(--soft); }
+#privacy summary { cursor: pointer; padding: 8px 0; }
 #message { max-width: 19em; margin: auto; padding: clamp(80px, 13vw, 150px) 24px; font: 400 clamp(32px, 4.6vw, 54px)/1.14 var(--display); text-align: center; text-wrap: balance; white-space: pre-line; }
 #message:empty { display: none; }
 

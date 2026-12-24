@@ -4,7 +4,8 @@ const words = {
     name: 'Your name', guests: 'How many of you are coming?', note: 'Anything they should know? Allergies, a child’s chair…', send: 'Send reply', fewer: 'One fewer', more: 'One more',
     thanksYes: n => `Thank you, ${n}. See you there!`, thanksNo: n => `Thank you for letting them know, ${n}.`, calendar: 'Add to calendar', change: 'Change reply',
     closed: 'Replies are closed. Please contact the couple directly.', busy: 'A lot of replies are arriving right now. Try again in 10 minutes.', full: 'Replies are full. Please contact the couple directly.',
-    needName: 'Write your name so they know who is replying.', fail: 'Your reply was not sent. Check your connection and try again.',
+    needName: 'Write your name so they know who is replying.', human: 'We couldn’t check that a person is replying. Wait a moment and try again, or open the invitation in another browser.',
+    privacy: 'What happens to what I write?', privacyText: d => `The couple sees your name, how many are coming and your note. The person who looks after these invitations can access them only to help or fix a problem. They are used for this wedding only and deleted after ${d}; safety copies go two weeks later. To have your reply removed sooner, ask the couple. This page uses Google for its fonts and Cloudflare to keep out spam.`, fail: 'Your reply was not sent. Check your connection and try again.',
     missing: 'This invitation does not exist. Check the link you received.', getting: 'Getting married too?', check: 'Check your date with Digital Box',
   },
   mk: {
@@ -12,7 +13,8 @@ const words = {
     name: 'Вашето име', guests: 'Колкумина доаѓате?', note: 'Нешто што треба да знаат? Алергии, детско столче…', send: 'Испрати одговор', fewer: 'Еден помалку', more: 'Еден повеќе',
     thanksYes: n => `Ви благодариме, ${n}. Се гледаме!`, thanksNo: n => `Ви благодариме што јавивте, ${n}.`, calendar: 'Додај во календар', change: 'Промени одговор',
     closed: 'Рокот за одговор помина. Јавете им се на младенците.', busy: 'Во моментов пристигнуваат многу одговори. Обидете се повторно за 10 минути.', full: 'Нема место за нови одговори. Јавете им се на младенците.',
-    needName: 'Напишете го вашето име за да знаат кој одговара.', fail: 'Одговорот не е испратен. Проверете ја врската и обидете се повторно.',
+    needName: 'Напишете го вашето име за да знаат кој одговара.', human: 'Не можевме да провериме дали одговара човек. Почекајте малку и обидете се повторно или отворете ја поканата во друг прелистувач.',
+    privacy: 'Што се случува со она што ќе го напишам?', privacyText: d => `Младенците го гледаат вашето име, колкумина доаѓате и вашата забелешка. Лицето што се грижи за поканите може да им пристапи само за да помогне или да реши проблем. Се користат само за оваа свадба и се бришат по ${d}, а резервните копии две недели подоцна. Ако сакате одговорот да се избрише порано, кажете им на младенците. Страницата користи Google за фонтовите и Cloudflare за заштита од спам.`, fail: 'Одговорот не е испратен. Проверете ја врската и обидете се повторно.',
     missing: 'Оваа покана не постои. Проверете го линкот што го добивте.', getting: 'И вие ќе се венчавате?', check: 'Проверете го вашиот датум кај Digital Box',
   },
   de: {
@@ -20,7 +22,8 @@ const words = {
     name: 'Ihr Name', guests: 'Wie viele kommen?', note: 'Etwas, das wichtig ist? Allergien, ein Kinderstuhl…', send: 'Antwort senden', fewer: 'Einer weniger', more: 'Einer mehr',
     thanksYes: n => `Danke, ${n}. Bis bald!`, thanksNo: n => `Danke für die Nachricht, ${n}.`, calendar: 'In den Kalender', change: 'Antwort ändern',
     closed: 'Die Frist ist vorbei. Bitte melden Sie sich direkt beim Paar.', busy: 'Gerade kommen viele Antworten an. Versuchen Sie es in 10 Minuten noch einmal.', full: 'Keine weiteren Antworten möglich. Bitte melden Sie sich direkt beim Paar.',
-    needName: 'Bitte schreiben Sie Ihren Namen dazu.', fail: 'Nicht gesendet. Prüfen Sie die Verbindung und versuchen Sie es noch einmal.',
+    needName: 'Bitte schreiben Sie Ihren Namen dazu.', human: 'Wir konnten nicht prüfen, ob ein Mensch antwortet. Warten Sie kurz und versuchen Sie es noch einmal, oder öffnen Sie die Einladung in einem anderen Browser.',
+    privacy: 'Was passiert mit meinen Angaben?', privacyText: d => `Das Paar sieht Ihren Namen, die Zahl der Gäste und Ihre Notiz. Wer diese Einladungen betreut, kann nur darauf zugreifen, um zu helfen oder ein Problem zu beheben. Die Angaben dienen nur dieser Hochzeit und werden nach dem ${d} gelöscht, Sicherungskopien zwei Wochen später. Soll Ihre Antwort früher gelöscht werden, sagen Sie es dem Paar. Diese Seite nutzt Google für die Schriften und Cloudflare gegen Spam.`, fail: 'Nicht gesendet. Prüfen Sie die Verbindung und versuchen Sie es noch einmal.',
     missing: 'Diese Einladung existiert nicht. Prüfen Sie den Link.', getting: 'Heiraten Sie auch?', check: 'Datum bei Digital Box prüfen',
   },
 }
@@ -65,6 +68,8 @@ function drawDay() {
 function drawReply() {
   const done = !!mine
   $('form').hidden = done || inv.closed; $('done').hidden = !done
+  $('privacy').hidden = !inv.deletedAfter || (inv.closed && !done)
+  if (inv.deletedAfter) $('privacy-text').textContent = t.privacyText(longDate(inv.deletedAfter))
   $('reply-by').textContent = inv.closed ? (done ? '' : t.closed) : inv.replyBy && !done ? t.by(longDate(inv.replyBy)) : ''
   $('change').hidden = inv.closed
   $('calendar').hidden = !inv.date || !mine?.coming
@@ -84,6 +89,21 @@ function setLang(next) {
   drawDay(); drawReply(); drawGuests()
 }
 
+// Cloudflare's check that a person is replying. It stays out of sight unless it needs a tap.
+let check = null, token = '', arrived = () => {}
+function loadCheck() {
+  if (!inv.botKey) return
+  const script = el('script', { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: true })
+  script.onload = () => {
+    check = turnstile.render('#human', {
+      sitekey: inv.botKey, language: lang, theme: 'light', appearance: 'interaction-only',
+      callback: v => { token = v; arrived() }, 'expired-callback': () => { token = '' }, 'error-callback': () => { token = ''; return true },
+    })
+  }
+  document.head.append(script)
+}
+const botToken = () => token || !inv.botKey ? token : new Promise(ok => { arrived = () => ok(token); setTimeout(() => ok(''), 8000) })
+
 async function load() {
   const res = await demoApp.fetch(api).catch(() => null)
   if (!res?.ok) { $('missing').textContent = `${words.mk.missing} ${words.en.missing}`; $('missing').hidden = false; return }
@@ -91,7 +111,7 @@ async function load() {
   document.title = inv.names
   $('names').textContent = inv.names
   $('message').textContent = inv.message
-  let saved; try { saved = localStorage.getItem('dbx-pokana-lang') } catch {}
+  let saved; try { saved = localStorage.getItem('dbx-pokana-2-lang') } catch {}
   setLang(saved ?? inv.lang)
   $('invite').hidden = false
   if (inv.photo) {
@@ -100,12 +120,13 @@ async function load() {
     photo.hidden = false
     await Promise.race([photo.decode().catch(() => { photo.hidden = true }), new Promise(r => setTimeout(r, 6000))])
   }
+  loadCheck()
   document.body.classList.add('opened'); document.body.classList.remove('closed')
   setTimeout(() => document.body.classList.add('done'), 1600)
 }
 
 $('to-reply').onclick = () => $('reply').scrollIntoView()
-$('lang').onchange = e => { setLang(e.target.value); try { localStorage.setItem('dbx-pokana-lang', lang) } catch {} }
+$('lang').onchange = e => { setLang(e.target.value); try { localStorage.setItem('dbx-pokana-2-lang', lang) } catch {} }
 $('form').onchange = drawGuests
 $('less').onclick = () => { guests--; drawGuests() }
 $('more').onclick = () => { guests++; drawGuests() }
@@ -113,9 +134,10 @@ $('form').onsubmit = async e => {
   e.preventDefault()
   $('error').textContent = ''; $('send').disabled = true
   const reply = { id: $('form').dataset.id, name: $('name').value.trim(), coming: $('form').coming.value === 'yes', guests, note: $('note').value.trim() }
-  const res = await demoApp.fetch(`${api}/reply`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...reply, website: $('website').value }) }).catch(() => null)
+  const res = await demoApp.fetch(`${api}/reply`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...reply, website: $('website').value, ...(inv.botKey && { bot: await botToken() }) }) }).catch(() => null)
   const out = await res?.json().catch(() => null)
   $('send').disabled = false
+  if (check !== null) { token = ''; turnstile.reset(check) } // each check is good for one reply
   if (!res?.ok || !out) { $('error').textContent = (out?.error === 'name' ? t.needName : t[out?.error]) ?? t.fail; return }
   mine = { ...reply, id: out.id }
   try { localStorage.setItem(KEY, JSON.stringify(mine)) } catch {}

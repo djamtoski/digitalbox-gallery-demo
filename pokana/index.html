@@ -86,6 +86,9 @@
     <p id="reset-done" role="status"></p>
   </footer>
 </main>
+<script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
+<script src="static/demo.js"></script>
 <script>
 const root = document.documentElement, wide = matchMedia('(min-width: 1000px)'), stage = document.querySelector('.phone')
 const slug = () => root.lang === 'en' ? 'ana-marko-en' : 'ana-marko'
@@ -106,8 +109,8 @@ document.getElementById('switch').onclick = () => { root.lang = root.lang === 'e
 document.getElementById('reset').onclick = () => {
   const done = document.getElementById('reset-done')
   try {
-    for (const k of Object.keys(localStorage)) if (/^(dbx-pokana-(invites|lang)|box-reply-ana-marko(-en)?)$/.test(k)) localStorage.removeItem(k)
-    sessionStorage.removeItem('dbx-pokana-couples')
+    localStorage.length // throws when this browser keeps nothing
+    demoApp.reset()
     done.textContent = root.lang === 'en' ? 'Done. The sample is back to how it started.' : 'Готово. Примерот е вратен на почеток.'
     stage.replaceChildren(); draw()
   } catch { done.textContent = root.lang === 'en' ? 'This browser doesn’t save anything, so there is nothing to clear.' : 'Овој прелистувач не зачувува ништо, па нема што да се избрише.' }

@@ -1,0 +1,6 @@
+.sample-note { max-width: 46em; color: var(--soft); }
+.sample-note button { min-height: 32px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.as { display: grid; gap: 10px; margin: 20px 0 10px; }
+.as .btn { display: grid; justify-content: start; justify-items: start; gap: 2px; width: 100%; padding: 12px 18px; text-align: left; }
+.as small { font-weight: 400; opacity: .8; }
+#sample-couple { display: inline-flex; align-items: center; text-decoration: none; }

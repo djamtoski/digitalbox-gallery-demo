@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedding invitations | Studio</title>
+<link rel="icon" href="static/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/studio.css">
+<link rel="stylesheet" href="static/panel.css">
+<link rel="stylesheet" href="static/pokana-studio.css">
+</head>
+<body>
+<div class="box" aria-hidden="true"><div class="lid left"><img src="static/logo.png" alt=""></div><div class="lid right"><img src="static/logo.png" alt=""></div><img class="whole" src="static/logo.png" alt=""></div>
+<div class="gate" id="gate" hidden>
+  <div data-screen="signin"><h1>Studio</h1><p>Create and look after wedding invitations.</p><a class="google" href="#sign-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</a><p class="aside">This is a sample. You don’t need a Google account, and nothing you enter leaves this browser.</p></div>
+  <div data-screen="wrong" hidden><h1>This account can’t open the studio</h1><p>You signed in as <strong id="refused"></strong>, which isn’t on the approved list.</p><a class="google" href="#sign-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Use another account</a></div>
+  <div data-screen="failed" hidden><h1>That didn’t work</h1><p>The sign-in took too long or was interrupted. Please try again.</p><a class="google" href="#sign-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</a></div>
+  <div data-screen="out" hidden><h1>You’re signed out</h1><p>On a shared computer, sign out of Google too.</p><a class="google" href="#sign-in"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google</a></div>
+  <div data-screen="offline" hidden><h1>The studio can’t be reached</h1><p>Check your connection, then try again.</p><a class="google" href="studio.html">Try again</a></div>
+</div>
+<header id="top" hidden><img src="static/logo.png" alt="Digital Box"><h1>Wedding invitations</h1><div class="account"><span id="who"></span><button class="btn quiet" id="sign-out">Sign out</button></div></header>
+<main id="app" hidden>
+  <div id="problems" role="alert"></div>
+  <p class="sample-note">This is a sample with made-up couples. What you create stays in this browser, so its links won’t open on another phone. <button id="sample-reset">Start over</button></p>
+  <section>
+    <h2>New invitation</h2>
+    <form id="invite-form">
+      <label>Couple's names<input id="i-names" maxlength="80" required autocomplete="off" placeholder="Ana &amp; Marko"></label>
+      <label>Couple's email<input type="email" id="i-email" maxlength="120" required autocomplete="off"></label>
+      <label>Second email (optional)<input type="email" id="i-email2" maxlength="120" autocomplete="off"></label>
+      <label>Wedding date<input type="date" id="i-date"></label>
+      <label>Language<select id="i-lang"><option value="mk">Macedonian</option><option value="en">English</option><option value="de">German</option></select></label>
+      <button class="btn primary">Create invitation</button>
+    </form>
+  </section>
+  <section><h2>Your invitations</h2><div id="invites"></div></section>
+  <section class="backup"><h2>Backup</h2><p>A copy is saved on the server every day. Keep one on your own computer from time to time. It holds guests’ names and replies, so don’t share it.</p><p><strong>The download button is only in the real app.</strong></p></section>
+</main>
+<dialog id="ready" class="sheet" aria-labelledby="ready-title">
+  <h2 id="ready-title">Ready to send</h2>
+  <p>Send this message to the couple. They fill in the rest themselves.</p>
+  <textarea id="message" rows="9" readonly aria-label="Message for the couple"></textarea>
+  <form method="dialog" class="actions"><button type="button" class="btn primary" id="copy">Copy message</button><a class="btn quiet" id="sample-couple" target="_blank">Open the couple’s page</a><button class="btn quiet">Done</button></form>
+</dialog>
+<dialog id="emails" class="sheet" aria-labelledby="emails-title">
+  <h2 id="emails-title">Change email</h2>
+  <p>Sign-in codes go to these addresses. Changing them signs the couple out everywhere.</p>
+  <form id="emails-form">
+    <label>Couple's email<input type="email" id="e-email" maxlength="120" required autocomplete="off"></label>
+    <label>Second email (optional)<input type="email" id="e-email2" maxlength="120" autocomplete="off"></label>
+    <div class="actions"><button class="btn primary">Save</button><button type="button" class="btn quiet" id="emails-cancel">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="choose" class="sheet" aria-labelledby="choose-title">
+  <h2 id="choose-title">Try the sign-in</h2>
+  <p>In the real app, Google asks which account to use. Here you can pretend to be either one.</p>
+  <div class="as"><button class="btn primary" data-as="studio@example.com">An approved account<small>studio@example.com</small></button><button class="btn quiet" data-as="stranger@example.com">Someone not on the list<small>stranger@example.com</small></button></div>
+  <form method="dialog"><button class="btn quiet">Cancel</button></form>
+</dialog>
+<p id="toast" role="status"></p>
+<script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
+<script src="static/demo.js"></script>
+<script src="static/pokana-studio.js"></script>
+<script type="module" src="static/panel.js"></script>
+</body>
+</html>
