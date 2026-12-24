@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Digital Box</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="static/brand.css">
+<link rel="stylesheet" href="static/studio.css">
+<link rel="stylesheet" href="static/couple.css">
+<link rel="stylesheet" href="static/demo.css">
+</head>
+<body>
+<header><img src="static/logo.png" alt="Digital Box"><h1 id="heading"></h1></header>
+<p id="blocked" hidden></p>
+<p id="demo-note"><span class="mk">Ова е пример со измислени имиња. Сè што менувате останува во овој прелистувач.</span><span class="en">This is a sample with made-up names. Everything you change stays in this browser.</span><span class="de">This is a sample with made-up names. Everything you change stays in this browser.</span> <a href="primer-gosti.xlsx" download><span class="mk">Преземи пробен список на гости (Excel)</span><span class="en">Download a sample guest list (Excel)</span><span class="de">Download a sample guest list (Excel)</span></a></p>
+<section id="login" hidden>
+  <form id="ask">
+    <p data-t="loginHelp"></p>
+    <label><span data-t="email"></span><input type="email" id="email" autocomplete="email" maxlength="120" required></label>
+    <div class="actions"><button class="btn primary" data-t="sendCode"></button></div>
+  </form>
+  <form id="enter" hidden>
+    <p data-t="sent"></p>
+    <p id="demo-code" hidden></p>
+    <label><span data-t="code"></span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+    <div class="actions"><button class="btn primary" data-t="signIn"></button><button type="button" class="btn quiet" id="again" data-t="again"></button></div>
+  </form>
+  <p class="error" id="login-error" role="alert"></p>
+</section>
+<main id="app" hidden>
+  <section class="share">
+    <h2 data-t="share"></h2><p data-t="shareHelp"></p>
+    <div class="actions"><button class="btn primary" id="copy" data-t="copy"></button><a class="btn quiet" id="open" target="_blank" data-t="open"></a></div>
+  </section>
+  <section id="guests">
+    <h2 id="count"></h2><p id="count-more"></p>
+    <div id="waiting-box" hidden><h3 data-t="waiting"></h3><p data-t="waitingHelp"></p><div id="waiting" class="rows"></div><button class="btn quiet" id="clear" data-t="clear"></button></div>
+    <div id="replied-box" hidden><h3 data-t="replied"></h3><div id="replied" class="rows"></div></div>
+    <div id="silent-box" hidden><h3 data-t="silent"></h3><div id="silent" class="rows"></div></div>
+    <details id="add-guests"><summary data-t="addGuests"></summary>
+      <form id="guests-form">
+        <div class="actions"><label class="btn quiet pick"><span data-t="excel"></span><input type="file" id="excel" accept=".xlsx"></label></div>
+        <label><span data-t="guestsHelp"></span><textarea id="lines" rows="6" required></textarea></label>
+        <div class="actions"><button class="btn primary" data-t="addToList"></button></div>
+      </form>
+    </details>
+  </section>
+  <form id="edit">
+    <h2 data-t="details"></h2>
+    <label><span data-t="names"></span><input id="names" maxlength="80" required autocomplete="off"></label>
+    <div class="pair">
+      <label><span data-t="date"></span><input type="date" id="date"></label>
+      <label><span data-t="replyBy"></span><input type="date" id="replyBy"></label>
+    </div>
+    <div class="pair">
+      <label><span data-t="place"></span><input id="place" maxlength="80" autocomplete="off"></label>
+      <label><span data-t="language"></span><select id="lang"><option value="mk">Македонски</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    </div>
+    <label><span data-t="message"></span><textarea id="message" rows="3" maxlength="400"></textarea></label>
+    <fieldset><legend data-t="day"></legend><div id="events"></div><button type="button" class="btn quiet" id="add" data-t="add"></button></fieldset>
+    <label><span data-t="photo"></span><input type="file" id="file" accept="image/*" aria-describedby="photo-help"></label>
+    <p id="photo-help" hidden></p>
+    <p class="error" id="error" role="alert"></p>
+    <div class="actions"><button class="btn primary" id="save" data-t="save"></button></div>
+  </form>
+  <p id="deleted" hidden></p>
+  <div><button class="btn quiet" id="sign-out" data-t="signOut"></button></div>
+</main>
+<p id="toast" role="status"></p>
+<script src="static/demo-data.js"></script>
+<script src="static/demo-invites.js"></script>
+<script src="static/demo.js"></script>
+<script type="module" src="static/couple.js"></script>
+</body>
+</html>

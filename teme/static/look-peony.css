@@ -1,0 +1,40 @@
+@import "./look-shared.css";
+[data-look=peony] { --display: "Tenor Sans", Arial, sans-serif; --text: "Golos Text", Arial, sans-serif; --page: #cfe2ea; --ink: #4b1029; --soft: #6b3a50; --line: #4b102940; --focus: #4b1029; }
+[data-look=peony] .still { background: linear-gradient(#bcd6e2, #dcebf0 62%, #cfe2ea); }
+[data-look=peony] .trip > * { color: var(--ink); --focus: var(--ink); }
+[data-look=peony] .cover::before { display: none; }
+[data-look=peony] .cover-text { inset: 0; padding: clamp(70px, 9.500svh, 110px) 20px max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; }
+[data-look=peony] .cover h1 { font-size: min(calc(134vw / var(--long)), 12.500svh, 136px); line-height: .98; letter-spacing: -.035em; }
+[data-look=peony] .cover h1 span { display: block; }
+[data-look=peony] #when { margin: 16px 0 auto; font-size: 18px; font-weight: 500; }
+[data-look=peony] .cover .btn { min-height: 54px; min-width: 220px; background: #4b1029; color: #fff; border-radius: 27px; font-size: 17px; }
+[data-look=peony] #lang { color: inherit; }
+[data-look=peony] .trip:not(:has(#message.long))::after { content: ""; display: block; height: 60svh; }
+[data-look=peony] .trip #message:not(.long) { position: sticky; top: 10svh; }
+[data-look=peony] #message { min-height: 90svh; max-width: 15em; padding: 0 24px; font-size: clamp(26px, 7.200vw, 48px); line-height: 1.18; letter-spacing: -.015em; }
+/* A long message scrolls past above the flower instead of staying in place. */
+[data-look=peony] #message.long { min-height: 150svh; padding-bottom: 73svh; display: flex; flex-direction: column; justify-content: flex-end; max-width: 24em; font: 400 clamp(18px, 4.600vw, 22px)/1.4 var(--text); }
+[data-look=peony] #message:empty { display: block; padding: 0; }
+/* The day is set on petals of deeper and deeper pink. */
+[data-look=peony] #events li { display: block; min-height: 0; padding: 60px 24px 104px; text-align: center; color: #4b1029; --focus: #4b1029; background: var(--tone); border-radius: 50% 50% 0 0 / 64px 64px 0 0; margin-top: -64px; }
+[data-look=peony] #events li:nth-child(3n + 1) { --tone: #ffd3cf; }
+[data-look=peony] #events li:nth-child(3n + 2) { --tone: #ffb5b5; }
+[data-look=peony] #events li:nth-child(3n) { --tone: #f9959f; }
+[data-look=peony] #day { padding-top: 64px; background: linear-gradient(#cfe2ea, #cfe2ea); }
+[data-look=peony] #events time { display: block; font: 400 clamp(76px, 22vw, 150px)/.95 var(--display); letter-spacing: -.055em; text-align: center; }
+[data-look=peony] #events h3 { margin-top: 14px; font: 400 clamp(27px, 7vw, 40px)/1.12 var(--display); letter-spacing: -.015em; }
+[data-look=peony] #events p { font-size: 17px; }
+[data-look=peony] #reply { position: relative; max-width: none; margin-top: -64px; padding-left: max(24px, 50% - 256px); padding-right: max(24px, 50% - 256px); background: #fff4f1; border-radius: 50% 50% 0 0 / 64px 64px 0 0; }
+[data-look=peony] #reply h2 { font-size: clamp(44px, 11.500vw, 72px); letter-spacing: -.035em; }
+[data-look=peony] input:not([type=radio]), [data-look=peony] textarea { border-radius: 14px; border-color: #4b102980; }
+[data-look=peony] .stepper button { border-radius: 25px; }
+[data-look=peony] .choice label > span { border-radius: 38px; font: 400 21px/1.15 var(--display); border-color: #4b102980; background: #fff; }
+[data-look=peony] .choice input:checked + span, [data-look=peony] #send { background: #a81d45; border-color: #a81d45; color: #fff; }
+[data-look=peony] #send { border-radius: 27px; }
+[data-look=peony] .btn.quiet { border-radius: 22px; }
+[data-look=peony] #done-text { font: 400 30px/1.2 var(--display); }
+[data-look=peony] footer { background: #3d0c21; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-look=peony] .cover-text > * { opacity: 0; }
+  [data-look=peony] .cover.in .cover-text > * { opacity: 1; transition: opacity 1s .4s; }
+}

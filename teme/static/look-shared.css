@@ -1,0 +1,7 @@
+/* One picture that stays in place while the first parts of the invitation scroll over it. */
+.trip { position: relative; }
+.behind { position: absolute; inset: 0; }
+.still { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.still canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.trip > :not(.behind) { position: relative; }
+.trip > .cover { background: none; }

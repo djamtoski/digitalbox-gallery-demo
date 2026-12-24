@@ -1,0 +1,37 @@
+[data-look=stitch] { --display: Podkova, Georgia, serif; --text: Podkova, Georgia, serif; --page: #f4f1ec; --ink: #231b1b; --soft: #5e5150; --line: #231b1b40; --focus: #a5142a; --red: #a5142a; font-size: 18px; }
+/* Woven cloth and linen, drawn in look-stitch.js. */
+[data-look=stitch] .cover, [data-look=stitch] footer { background: var(--cloth) #a5142a; }
+body[data-look=stitch] { background: var(--linen) #f4f1ec; }
+[data-look=stitch] .cover { min-height: 600px; --focus: #fff; }
+[data-look=stitch] .cover::before { display: none; }
+#cloth { position: absolute; left: 0; top: 0; }
+[data-look=stitch] .cover-text { bottom: calc(var(--band, 90px) + 24px); }
+[data-look=stitch] #when { margin: 0 0 16px; font-size: 21px; font-weight: 500; }
+[data-look=stitch] .cover .btn { background: #fdf6ea; color: #5c0b18; font-size: 18px; min-height: 52px; min-width: 210px; border-radius: 3px; }
+[data-look=stitch] #lang { top: calc(var(--band, 90px) + 4px); }
+[data-look=stitch] #message { max-width: 15em; font-size: clamp(29px, 7.8vw, 48px); line-height: 1.22; font-weight: 500; padding: 88px 24px 72px; }
+[data-look=stitch] #events li { display: block; min-height: 0; padding: 44px 24px 52px; background: none; color: inherit; text-align: center; }
+[data-look=stitch] #events canvas { display: block; margin: 0 auto; max-width: 100%; }
+.pic { display: grid; align-items: end; min-height: 85px; }
+[data-look=stitch] #events time { display: block; margin: 26px 0 20px; }
+[data-look=stitch] #events h3 { font: 600 clamp(27px, 7vw, 38px)/1.12 var(--display); }
+[data-look=stitch] #events p { color: var(--soft); }
+.band { display: block; margin: 40px 0 0; max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
+#invite { overflow-x: clip; }
+[data-look=stitch] #reply { padding-top: 72px; }
+[data-look=stitch] #reply h2 { font-weight: 600; font-size: clamp(42px, 11vw, 66px); letter-spacing: -.02em; }
+[data-look=stitch] input:not([type=radio]), [data-look=stitch] textarea, [data-look=stitch] .stepper button, [data-look=stitch] .choice label > span { border-radius: 3px; background-color: #fff; }
+[data-look=stitch] .choice label > span { font: 600 22px/1.1 var(--display); }
+/* Chosen: a red patch, sewn on by hand. */
+[data-look=stitch] .choice input:checked + span { background: #a5142a; border-color: #a5142a; color: #fff; outline: 2px dashed #fdf6ea; outline-offset: -9px; }
+[data-look=stitch] .choice input:focus-visible + span { box-shadow: 0 0 0 3px #f4f1ec, 0 0 0 5px #231b1b; }
+[data-look=stitch] #send { background: #a5142a; color: #fff; border-radius: 3px; font-size: 19px; }
+[data-look=stitch] #send:hover { background: #8a0f22; }
+[data-look=stitch] #done-text { font-size: 25px; font-weight: 500; line-height: 1.3; }
+#oro { margin-top: 34px; }
+[data-look=stitch] footer { --focus: #fff; }
+[data-look=stitch] footer p a { color: #ffd98f; }
+@media (min-width: 800px) {
+  [data-look=stitch] #events { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; max-width: 1160px; margin: 0 auto; }
+  [data-look=stitch] #events li { flex: 1 1 300px; }
+}

@@ -1,0 +1,44 @@
+[data-look=lake] { --display: "Yeseva One", Georgia, serif; --text: "Golos Text", Arial, sans-serif; --page: #0a1130; --ink: #fff; --soft: #b9bfe0; --line: #ffffff3d; --focus: #ffd58a; }
+.trip { position: relative; --lit: 0; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--deep); }
+.stage svg { width: 100%; height: 100%; display: block; }
+.lit { fill: color-mix(in srgb, #ffd27a calc(var(--lit) * 100%), var(--shade)); }
+.behind { position: absolute; inset: 0; }
+.trip > :not(.behind) { position: relative; background: none; color: var(--on); }
+[data-look=lake] .cover::before { display: none; }
+[data-look=lake] .cover-text { inset: 0; padding: clamp(76px, 12svh, 120px) 24px max(28px, env(safe-area-inset-bottom)); text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
+[data-look=lake] .cover h1 { font-size: min(calc(124vw / var(--long)), 13.5svh, 148px); line-height: .98; letter-spacing: -.01em; }
+[data-look=lake] .cover h1 span { display: block; }
+[data-look=lake] #when { margin: 16px 0 auto; font-size: 19px; font-weight: 500; }
+[data-look=lake] .cover .btn { align-self: center; min-width: min(100%, 300px); min-height: 54px; background: #fff; color: #10222e; font-size: 17px; }
+[data-look=lake] #lang { color: inherit; }
+[data-look=lake] #message { min-height: 90svh; max-width: none; margin: 0; padding: 14svh 24px 0; font-size: clamp(30px, 8.2vw, 58px); line-height: 1.14; text-align: left; }
+[data-look=lake] #message { max-width: 15em; }
+/* A long message would run over the church, so it sits on a patch of sky. */
+[data-look=lake] .trip > #message.long { min-height: 0; margin: 14svh 14px 30svh; padding: 20px; background: var(--glow); border-radius: 6px; }
+[data-look=lake] #message.long { max-width: 30em; font: 500 clamp(17px, 4.500vw, 21px)/1.45 var(--text); }
+[data-look=lake] #events li:focus-within { opacity: 1 !important; }
+[data-look=lake] #events li { display: block; align-content: start; min-height: 112svh; padding: 13svh 24px 0; background: none; color: inherit; --focus: currentColor; }
+[data-look=lake] #events time { display: block; font-size: clamp(84px, 25vw, 176px); line-height: .9; letter-spacing: -.02em; text-align: left; }
+[data-look=lake] #events h3 { margin-top: 12px; font: 400 clamp(29px, 7.6vw, 46px)/1.08 var(--display); max-width: 12em; }
+[data-look=lake] #events p { margin-top: 8px; font-size: 17px; }
+[data-look=lake] #reply { max-width: 608px; padding-top: 72px; }
+[data-look=lake] #reply h2 { font-size: clamp(42px, 11vw, 70px); }
+[data-look=lake] #form input:not([type=radio]), [data-look=lake] textarea, [data-look=lake] .stepper button { background: #fff; color: #10142e; border-color: #fff; }
+[data-look=lake] .choice label > span { font: 400 22px/1.1 var(--display); border-color: #ffffff80; }
+[data-look=lake] .choice input:checked + span { background: #ffd58a; border-color: #ffd58a; color: #10142e; }
+[data-look=lake] #send { background: #ffd58a; color: #10142e; }
+[data-look=lake] .btn.quiet { border-color: #ffffff80; }
+[data-look=lake] #error { color: #ffc2b0; }
+[data-look=lake] footer { background: #070c24; }
+@media (min-width: 800px) {
+  [data-look=lake] .cover-text, [data-look=lake] #events li { padding-top: 8svh; }
+  [data-look=lake] .cover h1 { font-size: min(calc(124vw / var(--long)), 11svh, 132px); }
+  [data-look=lake] #events time { font-size: min(18svh, 176px); }
+  [data-look=lake] .cover-text, [data-look=lake] #message, [data-look=lake] #events li { padding-left: 7vw; padding-right: 7vw; }
+  [data-look=lake] .cover .btn { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .path path, .ripples path { animation: drift 5s ease-in-out calc(var(--i) * -.9s) infinite alternate; }
+  @keyframes drift { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+}

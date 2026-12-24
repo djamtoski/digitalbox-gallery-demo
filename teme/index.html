@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Седум покани | Digital Box</title>
+<link rel="icon" href="static/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #d7d9d6; color: #161a1b; font: 400 17px/1.45 "Golos Text", Arial, sans-serif; }
+main { max-width: 1320px; margin: auto; padding: 32px 24px 60px; }
+h1 { margin: 0 0 28px; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; font-weight: 600; letter-spacing: -.025em; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 28px; }
+.phone { aspect-ratio: 9 / 18.500; border-radius: 26px; overflow: hidden; background: #000; container-type: inline-size; }
+iframe { border: 0; width: 390px; height: calc(390px * 18.500 / 9); transform-origin: 0 0; transform: scale(calc(100cqw / 390px)); display: block; }
+li img { display: none; }
+h2 { margin: 18px 0 4px; font-size: 24px; font-weight: 600; }
+p { margin: 0 0 12px; }
+a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 5px; }
+@media (max-width: 760px) { ul { grid-template-columns: 1fr; gap: 0; } li { border-top: 1px solid #161a1b40; padding-bottom: 12px; } .phone { display: none; } li { padding: 18px 0; display: grid; grid-template-columns: 104px 1fr; column-gap: 18px; align-content: start; } li img { display: block; width: 104px; height: auto; border-radius: 8px; grid-row: 1 / 4; } h2 { margin-top: 0; } li a { align-self: start; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Седум покани за иста свадба</h1>
+  <ul>
+    <li><div class="phone"><iframe title="Езеро" src="invite.html?i=tema-ezero" loading="lazy"></iframe></div><img src="static/look-lake.jpg" alt="" width="252" height="420"><h2>Езеро</h2><p>Охрид, од попладне до ѕвезди. Сонцето заоѓа во вистинскиот час за датумот.</p><a href="invite.html?i=tema-ezero">Отвори ја поканата</a></li>
+    <li><div class="phone"><iframe title="Вез" src="invite.html?i=tema-vez" loading="lazy"></iframe></div><img src="static/look-stitch.jpg" alt="" width="252" height="420"><h2>Вез</h2><p>Имињата се везат бод по бод. За секој гостин што доаѓа се фаќа по еден во орото.</p><a href="invite.html?i=tema-vez">Отвори ја поканата</a></li>
+    <li><div class="phone"><iframe title="Печат" src="invite.html?i=tema-pecat" loading="lazy"></iframe></div><img src="static/look-seal.jpg" alt="" width="252" height="420"><h2>Печат</h2><p>Плик со восочен печат и иницијалите на парот. Гостите го допираат печатот и поканата излегува.</p><a href="invite.html?i=tema-pecat">Отвори ја поканата</a></li>
+    <li><div class="phone"><iframe title="Бисери" src="invite.html?i=tema-biseri" loading="lazy"></iframe></div><img src="static/look-pearls.jpg" alt="" width="252" height="420"><h2>Бисери</h2><p>Бисерни низи врз сатен. Со лизгање се расплетуваат и се собираат во срце.</p><a href="invite.html?i=tema-biseri">Отвори ја поканата</a></li>
+    <li><div class="phone"><iframe title="Божур" src="invite.html?i=tema-bozur" loading="lazy"></iframe></div><img src="static/look-peony.jpg" alt="" width="252" height="420"><h2>Божур</h2><p>Божур што се отвора пред гостите и расцветува до крај со лизгање.</p><a href="invite.html?i=tema-bozur">Отвори ја поканата</a></li>
+    <li><div class="phone"><iframe title="Сенка" src="invite.html?i=tema-senka" loading="lazy"></iframe></div><img src="static/look-shadow.jpg" alt="" width="252" height="420"><h2>Сенка</h2><p>Светлина од прозорец и маслинови гранки на ѕид. Сонцето се движи со денот.</p><a href="invite.html?i=tema-senka">Отвори ја поканата</a></li>
+    <li><div class="phone"><iframe title="Прскалки" src="invite.html?i=tema-prskalki" loading="lazy"></iframe></div><img src="static/look-sparks.jpg" alt="" width="252" height="420"><h2>Прскалки</h2><p>Имињата се испишуваат со прскалка во ноќта, а потоа се бројат деновите до свадбата.</p><a href="invite.html?i=tema-prskalki">Отвори ја поканата</a></li>
+  </ul>
+</main>
+<script>
+// Older browsers cannot divide lengths in CSS, so the phones are scaled here.
+const fit = () => document.querySelectorAll('.phone').forEach(p => { p.firstChild.style.transform = `scale(${p.clientWidth / 390})` })
+addEventListener('resize', fit); fit()
+</script>
+</body>
+</html>

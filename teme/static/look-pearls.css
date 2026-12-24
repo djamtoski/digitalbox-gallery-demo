@@ -1,0 +1,42 @@
+@import "./look-shared.css";
+[data-look=pearls] { --display: "Great Vibes", cursive; --text: "Golos Text", Arial, sans-serif; --page: #f3eceb; --ink: #3a1a25; --soft: #6d4753; --line: #3a1a2540; --focus: #7c3b4d; }
+[data-look=pearls] .still { background: #6b3a47; }
+[data-look=pearls] .trip > * { color: #fff; --focus: #fff; }
+[data-look=pearls] .cover::before { display: none; }
+[data-look=pearls] .cover-text { bottom: clamp(30px, 6svh, 64px); }
+[data-look=pearls] .cover h1 { font-size: min(calc(160vw / var(--long)), 19svh, 200px); line-height: .98; letter-spacing: 0; text-shadow: 0 2px 18px #2b0c1799; }
+[data-look=pearls] .cover h1 span { display: block; white-space: nowrap; }
+[data-look=pearls] #when { margin: 22px 0 6svh; font-size: 19px; font-weight: 500; text-shadow: 0 1px 10px #2b0c17; }
+[data-look=pearls] .cover .btn { background: #fff; color: #4d2230; min-height: 54px; min-width: 220px; border-radius: 27px; font-size: 17px; }
+/* In the middle, because the strands hang from both corners. */
+[data-look=pearls] #lang { left: 50%; right: auto; top: 10px; transform: translateX(-50%); }
+[data-look=pearls] #message { max-width: 17em; min-height: 150svh; padding: 0 24px 19svh; display: flex; flex-direction: column; justify-content: flex-end; font: 500 clamp(23px, 6vw, 34px)/1.35 var(--text); text-shadow: 0 1px 12px #2b0c17; }
+[data-look=pearls] #message.long { max-width: 27em; font-size: clamp(17px, 4.400vw, 21px); font-weight: 400; padding-bottom: 7svh; }
+[data-look=pearls] #message:empty { display: block; padding: 0; }
+[data-look=pearls] #events { max-width: 760px; margin: 0 auto; padding: 88px 0 30px; }
+[data-look=pearls] #events li { grid-template-columns: minmax(0, 5fr) 26px minmax(0, 7fr); gap: 0 16px; min-height: 0; padding: 0 20px 64px; align-content: start; align-items: start; background: linear-gradient(#cdb9ba, #cdb9ba) calc(20px + (100% - 98px) * 5 / 12 + 28.500px) 14px / 1px 100% no-repeat; color: inherit; --focus: var(--ink); }
+[data-look=pearls] #events li:last-child { background: none; }
+[data-look=pearls] #events time { font: 500 clamp(36px, 10.500vw, 64px)/1 var(--text); letter-spacing: -.045em; text-align: right; }
+.bead { display: block; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 7%, #fff0 20%), radial-gradient(circle at 38% 32%, #fdf8f4, #eaded9 48%, #b99da0 82%, #a37f86); box-shadow: 2px 5px 8px #3a1a2540; }
+[data-look=pearls] #events .bead { margin-top: clamp(3px, 1.400vw, 18px); }
+[data-look=pearls] #events h3 { font: 600 clamp(20px, 5.300vw, 27px)/1.2 var(--text); padding-top: clamp(4px, 1.500vw, 16px); }
+[data-look=pearls] #events p { color: var(--soft); }
+[data-look=pearls] #reply { padding-top: 60px; }
+[data-look=pearls] #reply h2 { font: 500 clamp(38px, 10vw, 62px)/1.05 var(--text); letter-spacing: -.04em; }
+[data-look=pearls] input:not([type=radio]), [data-look=pearls] textarea { border-radius: 14px; background: #fff; }
+[data-look=pearls] .stepper button { border-radius: 25px; }
+[data-look=pearls] .choice label > span { border-radius: 38px; font: 600 18px/1.2 var(--text); background: #fff; }
+[data-look=pearls] .choice input:checked + span, [data-look=pearls] #send { background: #6b3040; border-color: #6b3040; color: #fff; }
+[data-look=pearls] #send { border-radius: 27px; }
+[data-look=pearls] #done-text { font: 500 clamp(26px, 6.800vw, 36px)/1.25 var(--text); letter-spacing: -.02em; }
+[data-look=pearls] .btn.quiet { border-radius: 22px; }
+#string { display: flex; margin-top: 34px; }
+#string .bead { width: 32px; height: 32px; }
+[data-look=pearls] footer { background: #351722; --focus: #fff; }
+@media (min-width: 800px) { [data-look=pearls] #events li { padding-bottom: 88px; } }
+@media (prefers-reduced-motion: no-preference) {
+  #string .bead { animation: string .55s cubic-bezier(.3, 1.300, .5, 1) calc(var(--i) * 90ms) backwards; }
+  @keyframes string { from { transform: translateX(120px); opacity: 0; } }
+  [data-look=pearls] .cover-text { opacity: 0; }
+  [data-look=pearls] .cover.in .cover-text { opacity: 1; transition: opacity 1.200s .5s; }
+}
