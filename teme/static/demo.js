@@ -3,7 +3,7 @@
 {
   const { base, sections, gallery } = globalThis.demoData
   const { addReply, cleanEmails, coupleAction, coupleView, demoInvite, editInvite, guestView, newKey, setLook, upgrade } = globalThis.demoInvites
-  const KEY = 'dbx-teme-1'
+  const KEY = 'dbx-teme-2'
   const items = new Map(sections.flatMap(s => s.items.map(i => [i.id, { ...i, section: s.name }])))
   const publicSections = sections.map(s => ({ name: s.name, items: s.items.map(({ grid, full, ...i }) => i) }))
 

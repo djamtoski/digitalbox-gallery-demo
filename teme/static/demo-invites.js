@@ -318,6 +318,126 @@ demoInvites.samples = [
   "look": "lake"
  },
  {
+  "slug": "tema-film",
+  "emails": [
+   "ana@example.com"
+  ],
+  "names": "Ана и Марко",
+  "date": "2027-06-19",
+  "replyBy": "2027-05-20",
+  "place": "Охрид",
+  "lang": "mk",
+  "photo": "sample",
+  "message": "Се венчаваме покрај езерото и би сакале да бидете со нас.",
+  "events": [
+   {
+    "time": "16:00",
+    "title": "Венчавка во црква",
+    "place": "Света Софија, Охрид"
+   },
+   {
+    "time": "18:30",
+    "title": "Пијалак на зајдисонце",
+    "place": "Покрај езерото, Охрид"
+   },
+   {
+    "time": "20:30",
+    "title": "Вечера и веселба",
+    "place": "Ресторан покрај езерото, Охрид"
+   }
+  ],
+  "families": [
+   {
+    "id": "f1",
+    "name": "Елена и Петар",
+    "guests": 2
+   },
+   {
+    "id": "f2",
+    "name": "Семејство Ристови",
+    "guests": 4
+   },
+   {
+    "id": "f3",
+    "name": "Јана",
+    "guests": 1
+   },
+   {
+    "id": "f4",
+    "name": "Стефан и Ивана",
+    "guests": 2
+   },
+   {
+    "id": "f5",
+    "name": "Семејство Николовски",
+    "guests": 5
+   },
+   {
+    "id": "f6",
+    "name": "Тетка Вера",
+    "guests": 1
+   }
+  ],
+  "replies": [
+   {
+    "id": "s1",
+    "name": "Елена и Петар",
+    "coming": true,
+    "guests": 2,
+    "note": "",
+    "at": 0,
+    "family": "f1"
+   },
+   {
+    "id": "s2",
+    "name": "Семејство Ристови",
+    "coming": true,
+    "guests": 4,
+    "note": "Едно детско мени, ве молиме",
+    "at": 0,
+    "family": "f2"
+   },
+   {
+    "id": "s3",
+    "name": "Јана",
+    "coming": false,
+    "guests": 0,
+    "note": "Ќе бидеме во странство. Честитки!",
+    "at": 0,
+    "family": "f3"
+   },
+   {
+    "id": "s4",
+    "name": "Стефан",
+    "coming": true,
+    "guests": 2,
+    "note": "Ивана и јас едвај чекаме!",
+    "at": 0,
+    "family": null
+   },
+   {
+    "id": "s5",
+    "name": "Освојте телефон",
+    "coming": true,
+    "guests": 10,
+    "note": "",
+    "at": 0,
+    "family": null
+   }
+  ],
+  "look": "film",
+  "photos": [
+   "static/shots/sail-tall.jpg",
+   "static/shots/doors.jpg",
+   "static/shots/kiss.jpg",
+   "static/shots/cliff.jpg",
+   "static/shots/stairs.jpg",
+   "static/shots/rings.jpg",
+   "static/shots/sky.jpg",
+   "static/shots/terrace.jpg"
+  ]
+ },
+ {
   "slug": "tema-vez",
   "emails": [
    "ana@example.com"
